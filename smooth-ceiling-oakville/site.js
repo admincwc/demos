@@ -21,12 +21,45 @@ document.addEventListener('keydown', event => {
   else if (nav.classList.contains('open')) { closeMenu(); menu.focus(); }
 });
 const form = document.querySelector('#quote form');
-form.querySelector('button').disabled = false;
-form.addEventListener('submit', event => {
+const submit = form.querySelector('button');
+const status = form.querySelector('[role="status"]');
+let openedAt = Date.now();
+let requestId = globalThis.crypto?.randomUUID?.() || '';
+submit.disabled = false;
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  const status = form.querySelector('[role="status"]');
-  status.textContent = 'Preview complete. No request was sent. Call 416-834-5777 to arrange a quote with Smooth Ceiling Oakville.';
-  status.focus();
+  if (submit.disabled) return;
+  if (form.dataset.delivery === 'preview' || location.protocol === 'file:') {
+    status.textContent = 'Preview complete. No request was sent. Call 416-834-5777 to arrange a quote with Smooth Ceiling Oakville.';
+    status.focus();
+    return;
+  }
+  submit.disabled = true;
+  status.textContent = 'Sending your quote request…';
+  const fields = new URLSearchParams(new FormData(form));
+  fields.set('elapsed_ms', String(Math.max(0, Date.now() - openedAt)));
+  fields.set('request_id', requestId);
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: fields
+    });
+    const result = await response.json();
+    if (response.ok && result.ok === true) {
+      form.reset();
+      openedAt = Date.now();
+      requestId = globalThis.crypto?.randomUUID?.() || '';
+      status.textContent = 'Thank you. Smooth Ceiling Oakville has received your quote request.';
+    } else {
+      status.textContent = result.message || 'We could not confirm delivery. Please try again or call 416-834-5777.';
+    }
+  } catch {
+    status.textContent = 'We could not confirm delivery. Please try again or call 416-834-5777.';
+  } finally {
+    submit.disabled = false;
+    status.focus();
+  }
 });
 const dialog = document.querySelector('body > dialog');
 if (typeof dialog.showModal === 'function') {
