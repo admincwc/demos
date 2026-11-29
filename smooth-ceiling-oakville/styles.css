@@ -27,6 +27,9 @@ header{position:relative;z-index:9;background:#120e0a;border-bottom:1px solid #3
 .brand{display:inline-flex;align-items:center;gap:.62rem;flex:none;color:white;text-decoration:none;white-space:nowrap}
 .brand img{width:43px;height:64px;object-fit:contain}
 .brand span{font:2.1rem Lobster,Georgia,serif}
+.navwrap .brand-full{width:clamp(156px,20vw,240px)}
+footer .brand-full{width:min(100%,210px)}
+.brand.brand-full img{display:block;width:100%;height:auto}
 nav a,nav summary{font-weight:650;text-decoration:none}
 #primary{display:flex;align-items:center;gap:clamp(.8rem,2.2vw,2.1rem)}
 #primary>a:not(.navquote),.nav-more>summary{padding:.6rem 0}

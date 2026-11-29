@@ -30,7 +30,7 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
   if (form.dataset.delivery === 'preview' || location.protocol === 'file:') {
-    status.textContent = 'Preview complete. No request was sent. Call 416-834-5777 to arrange a quote with Smooth Ceiling Oakville.';
+    status.textContent = 'Please call 416-834-5777 to arrange your free quote.';
     status.focus();
     return;
   }
