@@ -115,17 +115,13 @@ summary::-webkit-details-marker{display:none}
 .phone:hover{text-decoration:underline}
 .hero-quote-row{display:grid;grid-template-columns:minmax(126px,170px) auto minmax(126px,170px);grid-template-areas:"google quote homestars";align-items:center;justify-content:center;gap:clamp(1rem,4vw,4rem);margin:1.4rem auto 0}
 .hero-action{grid-area:quote}
-.hero-review{display:grid;justify-items:center;align-content:center;gap:.2rem;min-width:0;padding:.65rem .45rem .75rem;border:1px solid #d1a44d;border-radius:9px;box-shadow:0 3px 12px #0006;text-decoration:none;line-height:1.18}
+.hero-review{display:grid;align-self:stretch;justify-items:center;align-content:center;gap:.2rem;min-width:0;padding:.65rem .45rem .75rem;border:1px solid #d1a44d;border-radius:9px;box-shadow:0 3px 12px #0006;text-decoration:none;line-height:1.18}
 .hero-review img{width:100%;height:clamp(48px,4.7vw,62px);object-fit:contain;margin-bottom:.18rem}
 .hero-review strong{font-weight:700;font-size:clamp(.89rem,1.05vw,1.04rem)}
 .hero-review span{font-size:clamp(.77rem,.9vw,.88rem)}
 .google-review,.google-review:hover{grid-area:google;background:#fff;color:#151515}
 .homestars-review,.homestars-review:hover{grid-area:homestars;background:#020202;color:#fff}
 .hero-review:hover strong,.hero-review:focus-visible strong{text-decoration:underline;text-underline-offset:3px}
-.home .proof .wrap{align-items:center}
-.home .proof-warranty{display:flex;align-items:center;justify-content:center;gap:.42rem}
-.home .proof-warranty img{width:38px;height:auto}
-.home .proof-warranty>span{border:0}
 .proof{background:#0d0c0a;border-block:1px solid var(--line)}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:1.05rem 0;text-align:center}
 .proof span{font-size:.96rem;border-right:1px solid #4c3d25;line-height:1.4}
@@ -200,7 +196,10 @@ cite{display:block;color:var(--soft);font:normal 1rem/1.5 Arial,sans-serif;margi
 .map iframe{display:block;border:1px solid #423723;border-radius:4px;width:100%;height:225px;background:#25231e}
 .map a{font-size:.94rem}
 form{background:#171611;border:1px solid var(--line);border-radius:7px;padding:clamp(1.25rem,3vw,2.3rem)}
-form h3{font-size:1.9rem;text-transform:uppercase}
+.quote-form-heading{display:grid;grid-template-columns:minmax(0,1fr) clamp(98px,10vw,120px);gap:clamp(.65rem,2vw,1.5rem);align-items:center;margin-bottom:1.15rem}
+.quote-form-heading h3{font-size:clamp(1.6rem,3vw,1.9rem);text-transform:uppercase}
+.quote-form-heading img{width:100%;height:auto}
+.quote-form-heading .form-note{margin:.4rem 0 0}
 .form-note{color:var(--soft);font-size:.94rem;margin:.35rem 0 1.15rem}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
 label{display:block;font-size:.96rem;font-weight:650;color:#f6eedc}
@@ -240,7 +239,7 @@ dialog::backdrop{background:#000d}
  .navquote{align-self:center}
  .home-hero{min-height:410px;padding:91px 1.1rem 1.8rem}
  .wordmark{width:min(88vw,540px)}.stars{width:115px;margin:.6rem auto}.hero-inner>p{font-size:1rem;max-width:380px}
- .hero-quote-row{width:min(100%,350px);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"quote quote" "google homestars";gap:1.15rem .8rem;margin-top:1.1rem}.home .proof-warranty img{width:29px}.proof .wrap{grid-template-columns:1fr 1fr;gap:.55rem 0}.proof span:nth-child(even){border:0}
+ .hero-quote-row{width:min(100%,350px);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"quote quote" "google homestars";gap:1.15rem .8rem;margin-top:1.1rem}.proof .wrap{grid-template-columns:1fr 1fr;gap:.55rem 0}.proof span:nth-child(even){border:0}
  .split,.quote-grid,.example,.calculator,.media{grid-template-columns:1fr;gap:1.5rem}
  .three{grid-template-columns:1fr;gap:1.25rem}.photos{gap:1.2rem}
  .areas{gap:.8rem}.areas a{min-width:145px;padding:.85rem}
