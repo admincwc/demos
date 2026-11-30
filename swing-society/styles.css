@@ -5,12 +5,13 @@
 
 .brand{display:block;flex:0 1 180px;min-width:0}
 .brand img{display:block;width:100%;height:auto}
+.head .brand{flex-basis:225px}
 .head{padding-block:9px}
 .foot .brand{width:180px}
 .trackman-mark img{width:clamp(112px,17vw,210px);max-width:100%;height:auto;vertical-align:middle}
 .technology img{width:190px;max-width:100%;height:auto}
 .rail .trackman-mark{text-align:left}
-@media(max-width:570px){.head .brand{flex-basis:clamp(108px,32vw,160px)}.rail .trackman-mark{flex:1.3}}
+@media(max-width:570px){.head .brand{flex-basis:clamp(135px,40vw,200px)}.rail .trackman-mark{flex:1.3}}
 
 .hero-trackman{display:block;width:clamp(185px,22vw,305px);max-width:100%;height:auto;margin:0 auto 24px;filter:drop-shadow(0 1px 5px #0009)}
 .enquiry form{width:min(100%,740px);max-width:none;margin:0 auto}.enquiry .intro{gap:10px}.forest.section .intro{margin-bottom:0}.rail .wrap{justify-content:center;gap:clamp(12px,3vw,50px)}.faq{margin-inline:auto}.faq h2,.subsection:has(>.grid)>h2{text-align:center}
