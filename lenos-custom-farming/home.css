@@ -1,0 +1,55 @@
+.home {
+  --brand: #111;
+  --deep: #141414;
+  --ink: #141414;
+  --paper: #f2f2f2;
+  --muted: #525252;
+  --line: #c9c9c9;
+}
+.home :focus-visible {outline-color: #777}
+.home .home-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(490px, 68vh, 740px);
+  background: #232323;
+  color: white;
+  text-align: center;
+}
+.home-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 54%;
+  z-index: -2;
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0005, #0006 65%, #0007);
+  z-index: -1;
+}
+.home-hero .wrap {padding: 4rem 0}
+.home-hero h1 {font-size: clamp(3.2rem, 7.5vw, 7.9rem); line-height: .98; text-wrap: balance}
+.home-hero p {max-width: 42rem; margin: 1.3rem auto 1.65rem; text-wrap: balance; font-size: clamp(1.08rem, 1.5vw, 1.35rem)}
+.home-hero .btn {background: #fff; color: #111; padding: .86rem 1.6rem}
+.home .fieldwork {display:grid;grid-template-columns: .78fr 1.22fr;gap:9%;align-items:start}
+.fieldwork h2 {max-width: 9em}
+.fieldwork .summary {margin-top:1rem;max-width:34ch;color:var(--muted)}
+.service-list {border-top:2px solid #191919}
+.service-list a {display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1fr);align-items:baseline;gap:1rem;padding:1.35rem 0;border-bottom:1px solid #bcbcbc;text-decoration:none}
+.service-list h3 {font-size:clamp(1.35rem,2vw,2rem)}
+.service-list p {color:#494949}
+.service-list a:hover h3,.service-list a:focus-visible h3 {text-decoration:underline}
+.home .panel .photo {filter:grayscale(1);aspect-ratio:1.6}
+.home .service-strip {border:0}
+.home .service-strip .wrap {padding:1.2rem 0}
+.home .enquiry {background:#fff}
+.home input,.home textarea,.home select {border-color:#999;color:#141414}
+@media(max-width:800px){.home .fieldwork{grid-template-columns:1fr;gap:1.75rem}.fieldwork .summary{max-width:55ch}}
+@media(max-width:600px){.home .home-hero {min-height:490px}.home-hero > img{object-position:62% 50%}.home-hero h1{max-width:10ch;margin:auto}.service-list a{grid-template-columns:1fr;gap:.35rem;padding:1rem 0}}
