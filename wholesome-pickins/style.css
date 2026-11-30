@@ -34,3 +34,13 @@ footer .social-links{display:flex;align-items:center;gap:4px}footer .social-link
 .food-feature .textlink{display:inline-block;margin-top:1.25rem}
 @media(max-width:960px){.food-items{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2rem}}
 @media(max-width:640px){.food-items{grid-template-columns:repeat(2,minmax(0,1fr))}.food-feature>.shell{grid-template-columns:1fr}.food-feature img{max-height:260px}}
+
+.catering-nav{position:relative;display:flex;align-items:center}
+.catering-nav>a,.order-links a{font:600 1rem Barlow,Arial,sans-serif;text-decoration:none}
+.catering-nav>a:hover,.catering-nav>a[aria-current],.order-links a:hover,.order-links a:focus-visible{color:var(--berry);text-decoration:underline;text-underline-offset:4px}
+.order-menu summary{cursor:pointer;list-style:none;display:grid;place-items:center;width:30px;height:42px;color:var(--berry)}
+.order-menu summary::-webkit-details-marker{display:none}
+.order-menu[open] summary span{transform:rotate(180deg)}
+.order-links{position:absolute;top:100%;left:0;z-index:12;width:max-content;max-width:90vw;padding:.4rem;background:white;border:1px solid var(--line);box-shadow:0 5px 12px #0002}
+.order-links a{display:block;padding:.7rem .85rem;color:var(--ink)}
+@media(max-width:870px){.catering-nav{flex-wrap:wrap;justify-content:space-between}.catering-nav>a{padding:10px 0;flex:1}.order-menu summary{width:44px}.order-menu[open]{width:100%}.order-menu[open] summary{position:absolute;right:0;top:0}.order-links{position:static;width:auto;box-shadow:none;border:0;border-left:2px solid var(--berry);margin-bottom:.5rem}}
