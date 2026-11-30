@@ -46,7 +46,7 @@
 .service-list h3 {font-size:clamp(1.35rem,2vw,2rem)}
 .service-list p {color:#494949}
 .service-list a:hover h3,.service-list a:focus-visible h3 {text-decoration:underline}
-.home .panel .photo {filter:grayscale(1);aspect-ratio:1.6}
+.home .panel .photo {aspect-ratio:1.6}
 .home .service-strip {border:0}
 .home .service-strip .wrap {padding:1.2rem 0}
 .home .enquiry {background:#fff}
