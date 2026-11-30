@@ -17,3 +17,10 @@
 .enquiry form{width:min(100%,740px);max-width:none;margin:0 auto}.enquiry .intro{gap:10px}.forest.section .intro{margin-bottom:0}.rail .wrap{justify-content:center;gap:clamp(12px,3vw,50px)}.faq{margin-inline:auto}.faq h2,.subsection:has(>.grid)>h2{text-align:center}
 
 .social-links{justify-content:center;flex-wrap:wrap;gap:12px 28px;padding:12px 5% 24px;border-top:1px solid #333}.social-links a{display:inline-flex;align-items:center;min-height:44px}.social-links a:hover{color:var(--brand-green)}
+
+.forest.section {
+  background-color: #000;
+  background-position: center;
+  background-size: cover;
+  background-image: linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 68%)), url("assets/simulator-fairway.webp");
+}
