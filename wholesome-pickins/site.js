@@ -17,15 +17,3 @@ document.querySelectorAll('form').forEach(form => {
     form.querySelector('.response').textContent = 'Your demo inquiry is complete. To reach the market, call 519-582-1114.';
   });
 });
-
-const orders = document.querySelector('.order-menu');
-document.addEventListener('click', event => {
-  if (!orders.contains(event.target)) orders.open = false;
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && orders.open) {
-    event.stopImmediatePropagation();
-    orders.open = false;
-    orders.querySelector('summary').focus();
-  }
-}, true);
