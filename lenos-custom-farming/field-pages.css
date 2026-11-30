@@ -1,0 +1,28 @@
+.page-story .textlink {display:inline-block;margin-top:1.15rem}
+.page-story figure img {display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}
+.fieldwork-photo {max-width:27rem;padding-top:1.4rem}
+.fieldwork-photo img {display:block;width:100%;aspect-ratio:2;object-fit:cover}
+.fleet-band+.fleet-band {margin-top:clamp(2.5rem,5vw,4.5rem)}
+.fleet-band>h3 {font-size:clamp(1.35rem,2vw,1.8rem);margin-bottom:1.1rem}
+.fleet-cards,.crop-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.1rem,2.4vw,2rem)}
+.fleet-item figure img,.crop-cards img {display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
+.fleet-item figcaption {font-size:.87rem;margin:.45rem 0 .8rem}
+.fleet-item h4,.crop-cards h3 {font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.1;letter-spacing:-.03em;margin:.9rem 0 .5rem}
+.fleet-item p,.crop-cards p,.tech-job p {color:var(--muted);margin:0}
+.crop-cards article .tile,.crop-cards .tile {text-decoration:none}
+.tech-jobs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.tech-job {display:grid;grid-template-columns:minmax(70px,110px) 1fr;align-items:center;gap:clamp(1rem,2vw,1.75rem);background:var(--paper);padding:clamp(1.1rem,2.5vw,2rem)}
+.tech-job img {display:block;width:100%;height:90px;object-fit:contain;background:white}
+.tech-job h3 {font-size:clamp(1.3rem,2.1vw,1.8rem);margin-bottom:.55rem}
+.farm-site .partner-strip {justify-content:center}
+.labeled-tools a {display:grid;justify-items:center;gap:.45rem;text-align:center;font-weight:600;text-decoration:none}
+.labeled-tools span {font-size:.95rem}
+.software-note {max-width:60ch;margin:2.5rem auto 0}
+.software-note div {display:flex;gap:1rem;align-items:center;margin-top:.8rem}
+.software-note .software-photo {width:90px;height:90px}
+.farm-location .wrap {display:grid;grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr);gap:5%;align-items:center}
+.location-copy address {margin:1rem 0;font-size:1.2rem}
+.farm-location iframe {display:block;min-width:0}
+@media(max-width:900px){.tech-jobs{grid-template-columns:1fr}.fleet-cards,.crop-cards{gap:1rem}}
+@media(max-width:700px){.fleet-cards,.crop-cards,.farm-location .wrap{grid-template-columns:1fr}.fleet-item+.fleet-item,.crop-cards>*+*{margin-top:.75rem}.farm-location iframe{margin-top:1.4rem}.tech-job{grid-template-columns:70px 1fr}.labeled-tools{gap:1rem}.labeled-tools a{width:45%}.labeled-tools img{max-width:100%}}
+.tech-job .tech-field-photo{object-fit:cover}.tracking-tools{display:grid;gap:.4rem}.tracking-tools img{height:55px}
