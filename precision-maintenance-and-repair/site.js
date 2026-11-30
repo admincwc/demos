@@ -18,10 +18,8 @@ if (hero) {
     truck: 'Commercial truck and equipment repairs for the vehicles your business depends on.'
   };
   const controls = Array.from(hero.querySelectorAll('[data-view]'));
-  const toggle = hero.querySelector('.rotation-toggle');
   const caption = hero.querySelector('.lead');
   let current = controls.findIndex(item => item.dataset.view === hero.dataset.scene);
-  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer;
 
   function show(index) {
@@ -34,9 +32,7 @@ if (hero) {
 
   function schedule() {
     clearInterval(timer);
-    toggle.textContent = paused ? 'Play' : 'Pause';
-    toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-    if (!paused && !document.hidden) {
+    if (!document.hidden) {
       timer = setInterval(() => show((current + 1) % controls.length), 4000);
     }
   }
@@ -45,10 +41,6 @@ if (hero) {
     show(i);
     schedule();
   }));
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    schedule();
-  });
   document.addEventListener('visibilitychange', schedule);
   schedule();
 }

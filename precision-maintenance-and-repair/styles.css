@@ -43,8 +43,6 @@ footer{border-top:5px solid var(--orange)}.foot .logo{width:155px;background:tra
 
 .subhero{position:relative;padding-bottom:5rem}
 .scene-controls{align-items:center}
-.scene-controls .rotation-toggle{width:auto;min-width:4.2rem;height:30px;padding:0 .5rem;margin-left:.5rem;color:white;background:#211b17cc;border:1px solid #ffffff82;border-radius:3px;font:600 .8rem/1 system-ui}
-.scene-controls .rotation-toggle:after{content:none}
 
 .foot .logo-backing {
   display: inline-flex;
