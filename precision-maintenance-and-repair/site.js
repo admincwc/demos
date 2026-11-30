@@ -10,21 +10,47 @@ document.querySelector('form').addEventListener('submit', event => {
 
 document.querySelector('button[type=submit]').disabled = false;
 
-const hero = document.querySelector('.hero');
+const hero = document.querySelector('[data-scene]');
 if (hero) {
   const captions = {
     garage: 'Maintenance and repairs for family vehicles, working trucks and commercial fleets.',
     auto: 'Brake service, engine diagnostics and routine maintenance for cars and light trucks.',
     truck: 'Commercial truck and equipment repairs for the vehicles your business depends on.'
   };
-  const controls = hero.querySelectorAll('[data-view]');
-  for (const control of controls) {
-    control.addEventListener('click', () => {
-      hero.dataset.scene = control.dataset.view;
-      hero.querySelector('.lead').textContent = captions[control.dataset.view];
-      for (const item of controls) item.setAttribute('aria-pressed', String(item === control));
-    });
+  const controls = Array.from(hero.querySelectorAll('[data-view]'));
+  const toggle = hero.querySelector('.rotation-toggle');
+  const caption = hero.querySelector('.lead');
+  let current = controls.findIndex(item => item.dataset.view === hero.dataset.scene);
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer;
+
+  function show(index) {
+    current = index;
+    const scene = controls[index].dataset.view;
+    hero.dataset.scene = scene;
+    if (caption) caption.textContent = captions[scene];
+    controls.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
   }
+
+  function schedule() {
+    clearInterval(timer);
+    toggle.textContent = paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+    if (!paused && !document.hidden) {
+      timer = setInterval(() => show((current + 1) % controls.length), 4000);
+    }
+  }
+
+  controls.forEach((item, i) => item.addEventListener('click', () => {
+    show(i);
+    schedule();
+  }));
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
 }
 function revealService() {
   const service = document.getElementById(location.hash.slice(1));
