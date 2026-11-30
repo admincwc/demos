@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /demos/lenos-custom-farming/
