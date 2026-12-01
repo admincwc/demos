@@ -13,3 +13,24 @@
 .partners img{width:clamp(100px,16vw,215px);height:100px;object-fit:contain}
 @media(min-width:761px){.feature{grid-template-columns:0.85fr 1.15fr}.feature img{max-height:355px}.team p{line-height:1.53}}
 @media(max-width:760px){.team article{grid-template-columns:minmax(95px,30%) 1fr}.team img{position:static}.partners span{font-size:14px}}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter="up"] { --entry-y: 28px; }
+  [data-enter="down"] { --entry-y: -28px; }
+  [data-enter="right"] { --entry-x: 38px; }
+  [data-enter="left"] { --entry-x: -38px; }
+  .awaiting-entry { opacity: 0; }
+  .entering { animation: section-entrance .8s ease-out both; }
+  .photos a { transition: opacity .28s ease; }
+  @keyframes section-entrance {
+    from { opacity: 0; transform: translate(var(--entry-x, 0), var(--entry-y, 0)); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (min-width: 761px) {
+    [data-enter="mobile-down"] { animation: none; opacity: 1; }
+  }
+  @media (max-width: 760px) {
+    [data-enter="mobile-down"] { --entry-y: -22px; }
+    .team { overflow-x: clip; }
+  }
+}
