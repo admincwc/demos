@@ -1,0 +1,7 @@
+
+.parts-grid{gap:28px 22px}
+.parts-grid a{border:1px solid var(--line);border-bottom:3px solid var(--red);padding:0 0 16px;grid-template-rows:auto 1fr auto;align-items:start;background:white}
+.parts-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:white;border-bottom:1px solid var(--line)}
+.parts-grid strong,.parts-grid span{margin-inline:16px}
+.parts-grid a:hover,.parts-grid a:focus-visible{border-color:var(--red)}
+@media(max-width:540px){.parts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.parts-grid strong,.parts-grid span{margin-inline:10px}.parts-grid strong{font-size:17px;line-height:1.2}}
