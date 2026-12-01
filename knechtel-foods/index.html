@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knechtel Foods | Walker Street, Port Dover</title>
+<meta name="description" content="Find Knechtel Foods on Port Dover’s beach strip. Get directions to 15 Walker Street or contact the restaurant by phone or email.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#252e70">
+<meta property="og:title" content="Knechtel Foods | Port Dover">
+<meta property="og:description" content="Lake Erie yellow perch and pickerel on Walker Street in Port Dover.">
+<meta property="og:image" content="https://admincwc.github.io/demos/knechtel-foods/assets/waterfront.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="./">Knechtel <span>Foods</span></a><nav aria-label="Main navigation"><a href="#visit">Location &amp; Contact</a><a class="call" href="tel:+15195831908">519-583-1908</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="hero-inner"><p class="place">Port Dover, Ontario</p><h1>Knechtel Foods</h1><p class="specialty">Lake Erie Yellow Perch and Pickerel</p><a class="button gold" href="#visit">Find Us on Walker Street</a></div></div>
+<section id="visit" class="wrap details" aria-labelledby="visit-title">
+<figure><img src="assets/restaurant-sign.jpg" width="480" height="320" alt="Original poster for The Beach House Restaurant, Fisherman’s Catch Bar &amp; Restaurant, and Knechtel’s on the Beach on Walker Street."></figure>
+<div class="info"><h2 id="visit-title">Location &amp; Contact</h2><address>15 Walker Street<br>Port Dover, ON N0A 1N0</address><a class="direction" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Knechtel+Foods+15+Walker+Street+Port+Dover+Ontario">Get Directions</a>
+<dl><div><dt>Phone</dt><dd><a href="tel:+15195831908">519-583-1908</a></dd></div><div><dt>Email</dt><dd><a href="mailto:fwknechtel@kwic.com">fwknechtel@kwic.com</a></dd></div></dl><button class="button navy" id="open" type="button">Send a Message</button></div>
+</section></main>
+<footer><div class="wrap bar"><b>Knechtel Foods</b><a target="_blank" rel="noopener" href="https://www.facebook.com/pages/Knechtels/196801590350829">Facebook</a></div></footer>
+<dialog aria-labelledby="message-title"><div class="dialog-head"><h2 id="message-title">Send a Message</h2><button type="button" id="close" aria-label="Close message form">×</button></div>
+<form><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label>Location<input name="location" autocomplete="address-level2"></label><label class="wide">Message<textarea name="message" rows="4" required></textarea></label><p class="wide hint" role="status">Demo form. For enquiries, call or use the email link on this page.</p><button class="button navy" type="submit">Preview Message</button></form></dialog>
+<script>
+const dialog = document.querySelector('dialog');
+document.querySelector('#open').addEventListener('click', () => dialog.showModal());
+document.querySelector('#close').addEventListener('click', () => dialog.close());
+dialog.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  dialog.querySelector('[role="status"]').textContent = 'Your demo message is ready. Nothing has been sent.';
+});
+</script>
+</body></html>
