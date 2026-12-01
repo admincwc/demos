@@ -1,0 +1,41 @@
+/* Contact page */
+.contact-banner {
+  display:grid;place-items:center;text-align:center;color:white;padding:42px 20px;
+  min-height:clamp(280px,24vw,375px);
+  background:linear-gradient(90deg,#100e0d40,#110e0cc9 50%,#100e0d55),url("assets/hero.webp") center 45%/cover;
+}
+.contact-banner h1 {font-size:clamp(48px,6.4vw,96px);margin:0 0 14px}
+.contact-banner p:last-child {margin:0 auto;max-width:46ch;font-size:clamp(16px,1.4vw,20px);line-height:1.45}
+.contact-banner .location {margin-bottom:12px}
+.contact-band {background:#191a19;color:white}
+.contact-channels {display:grid;grid-template-columns:.85fr 1.4fr 1fr;padding:23px 0}
+.contact-channels a {display:flex;align-items:center;gap:16px;padding:4px 24px;text-decoration:none;border-left:1px solid #53524e;min-width:0}
+.contact-channels a:first-child {border:0;padding-left:0}
+.contact-channels a:last-child {padding-right:0}
+.contact-channels svg {flex:none;width:24px;height:24px;stroke:#ddb18f;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact-channels small {display:block;color:#ddd5cc;font-size:12px;font-weight:500;margin-bottom:3px}
+.contact-channels strong {font-size:clamp(14px,1.2vw,18px);overflow-wrap:anywhere}
+.contact-channels a:hover strong,.contact-channels a:focus-visible strong {text-decoration:underline}
+.contact-workspace {display:grid;grid-template-columns:1.22fr .85fr;gap:8%;align-items:start;padding-block:clamp(40px,5.4vw,80px)}
+.contact-form h2 {font-size:clamp(34px,3.2vw,52px);margin-bottom:12px}
+.contact-form>p {max-width:50ch;color:var(--muted);margin-bottom:25px}
+.contact-map {background:var(--tint)}
+.contact-map iframe {display:block;height:clamp(210px,19vw,285px)}
+.contact-map>div {padding:26px 30px}
+.contact-map h2 {font-size:29px;margin-bottom:12px}
+.contact-map address {font-size:16px;margin-bottom:12px}
+@media(max-width:820px){
+  .contact-channels a {padding-inline:12px;gap:8px}
+  .contact-channels svg {width:20px}
+  .contact-workspace {gap:5%}
+}
+@media(max-width:680px){
+  .contact-banner {background-position:66% center;min-height:245px}
+  .contact-banner p:last-child {max-width:32ch}
+  .contact-channels,.contact-workspace {grid-template-columns:1fr}
+  .contact-channels {padding:6px 0}
+  .contact-channels a,.contact-channels a:first-child {border:0;padding:10px 0;gap:14px}
+  .contact-channels a+a {border-top:1px solid #464743}
+  .contact-channels small {margin:0}
+  .contact-workspace {gap:32px}
+}
