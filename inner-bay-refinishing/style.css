@@ -125,3 +125,14 @@
 @media(max-width:640px) {
   .team-section .portrait { width: min(100%, 470px); }
 }
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.footer-logo { display: block; flex: 0 0 auto; }
+.footer-logo img { width: clamp(88px, 9vw, 112px); height: auto; }
+.footer-contact > div { min-width: 0; }
+.footer-contact a { overflow-wrap: anywhere; }
