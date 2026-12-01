@@ -1,0 +1,16 @@
+.service-hero.hero{min-height:clamp(345px,32vw,490px);background-image:linear-gradient(90deg,#15263568,#10212ec4 50%,#15263565),url(assets/ductwork.jpg)}
+.service-jumps{background:var(--sand);border-bottom:1px solid var(--rule)}
+.service-jumps .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding-block:18px}
+.service-jumps a{font-weight:650;font-size:15px;text-decoration-color:#b37d5e}
+.service-feature{display:grid;grid-template-columns:0.92fr 1fr;align-items:center;gap:8%;padding-block:clamp(40px,6vw,84px)}
+.service-feature img{width:100%;height:clamp(320px,34vw,480px);object-fit:cover;display:block}
+.service-feature p,.project-pair p,.water-band p{margin-top:18px}
+.service-feature h2,.project-pair h2,.water-band h2{font-size:clamp(32px,3.8vw,56px)}
+.service-feature .service-note{border-left:3px solid var(--copper);padding:4px 0 4px 18px}
+.project-work{background:var(--ink);color:#fff}
+.project-pair{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding-block:clamp(45px,6vw,80px)}
+.project-pair article{border-top:3px solid #c88359;padding-top:22px}
+.project-pair p{color:#e5e9ea}
+.gas-feature{grid-template-columns:1fr 1fr}.gas-feature img{height:clamp(315px,30vw,420px)}
+.water-band{background:#f6f2e9}.water-band .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:8%;align-items:center;padding-block:clamp(35px,5vw,66px)}.water-band p{margin:0}
+@media(max-width:700px){.service-jumps .wrap{justify-content:flex-start}.service-feature,.project-pair,.water-band .wrap{grid-template-columns:1fr;gap:26px}.service-feature img{height:265px}.gas-feature img{grid-row:1}.project-pair{gap:34px}}
