@@ -81,3 +81,17 @@
   .team-section .portrait { width: min(83vw, 350px); }
   .team-section h3 { text-align: center; }
 }
+
+.button.submit-form {
+  color: #fff;
+  background-color: #126ab7;
+  border-color: #126ab7;
+}
+.button.submit-form:hover,
+.button.submit-form:focus-visible {
+  background-color: #0c5799;
+  border-color: #0c5799;
+}
+@media (max-width: 560px) {
+  form .fields { grid-template-columns: 1fr; gap: 0; }
+}
