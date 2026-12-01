@@ -15,3 +15,5 @@
 .end-base{display:flex;align-items:center;justify-content:space-between;padding-block:16px;border-top:1px solid #b8afa0;font-size:13px}
 @media(max-width:800px){.end-layout{grid-template-columns:1fr 1fr;gap:28px}.end-identity{grid-column:1/-1}.end-identity p br{display:none}.end-contact{padding-left:8%}}
 @media(max-width:520px){.end-layout{grid-template-columns:1fr;padding-block:36px}.end-contact{grid-row:2;border-left:0;border-block:1px solid #b8afa0;padding:20px 0}.end-services a{padding:5px 0}.end-contact .end-phone{font-size:29px}}
+
+.enquiry-wrap{padding-block:18px 30px}.enquiry-wrap details{border:0;padding:0}.enquiry-wrap summary{font-size:18px;padding:10px 0}.enquiry-wrap form{max-width:740px;display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:12px 0}.enquiry-wrap form small{color:var(--ink)}@media(max-width:520px){.enquiry-wrap form{grid-template-columns:1fr}}
