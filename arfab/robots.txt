@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://admincwc.github.io/demos/arfab/sitemap.xml
