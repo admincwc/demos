@@ -69,6 +69,7 @@ p{font-size:1.125rem}p+p{margin-top:.9em}.skip{position:absolute;z-index:10;left
  .archive-figure img,.history-grid figure img{max-height:385px;object-position:50% 29%}.story-copy .kicker{margin-bottom:.6rem}.fields{gap:.8rem .7rem}.foot-grid{grid-template-columns:.75fr 1.25fr;padding-block:2.3rem;gap:1.4rem .9rem}.foot-brand{grid-column:1/-1}.foot-brand img{width:210px}.foot-brand p{max-width:none}.foot-end{flex-wrap:wrap;gap:.45rem}
  .treatment-grid{grid-template-columns:1fr}.treatment-grid article{padding:1rem 0}.mow-detail img{aspect-ratio:1.65}.season-grid{gap:2rem}.history blockquote{font-size:1.3rem}.page-heading{padding-block:3rem 2rem}
 }
+@media(max-width:460px){.top-quote{display:none}.nav-row .brand{width:173px}.hero h1{font-size:clamp(2.4rem,11vw,3.05rem)}}
 @media(max-width:420px){.frame{width:calc(100% - 2rem)}.nav-row{column-gap:.5rem}.brand{width:130px}.top-quote{font-size:.86rem;padding:.55rem .62rem}.menu-toggle{padding:.45rem .5rem;font-size:.9rem}.fields{grid-template-columns:1fr}.hero-over{margin-bottom:.85rem}.send-row{gap:.6rem}.foot-grid{grid-template-columns:1fr}.foot-brand{grid-column:auto}}
 @media(max-width:355px){.top-quote{display:none}.main-nav{flex-wrap:wrap}.hero-actions{gap:.4rem}.hero .button{padding:.85rem .72rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.main-nav a:is(:hover,:focus-visible) .leaf{opacity:1}.teaser-link:hover img,.button:hover{transform:none}}
