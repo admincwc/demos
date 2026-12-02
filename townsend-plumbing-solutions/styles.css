@@ -188,3 +188,25 @@ textarea::placeholder{color:#687684}
  .form-wrap{width:calc(100% - 2.5rem)}.menu{padding:.62rem .56rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.jobs{padding-bottom:0;text-align:center}
+.job-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1.25rem,3vw,2.4rem);margin:2rem auto 0;max-width:65rem}
+.job-example{min-width:0}
+.view-job{display:block;position:relative;background:var(--ice);overflow:hidden}
+.view-job img{width:100%;height:clamp(17rem,28vw,25rem);object-fit:cover;object-position:50% 67%;transition:transform .3s ease}
+.view-job:hover img,.view-job:focus-visible img{transform:scale(1.025)}
+.zoom-mark{position:absolute;bottom:.75rem;right:.75rem;width:2.35rem;height:2.35rem;display:grid;place-items:center;border:1px solid #fff9;background:rgba(18,35,72,.85);border-radius:50%;color:white;font:400 1.5rem/1 Arial,sans-serif}
+.job-example figcaption{padding:1rem .3rem 0;color:var(--ink)}
+.job-example figcaption p{font-weight:400;margin:.45rem auto 0;color:var(--muted);max-width:26rem}
+#photo-viewer{width:max-content;max-width:min(95vw,49rem);max-height:94vh;padding:.75rem;border:0;border-radius:4px;background:white;color:var(--ink);box-shadow:0 18px 70px #10183166}
+#photo-viewer::backdrop{background:rgba(8,15,32,.85)}
+.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 .15rem .65rem}
+.photo-close{border:1px solid var(--line);border-radius:3px;background:white;color:var(--navy);font-weight:600;padding:.38rem .8rem}
+.large-photo{max-width:100%;width:auto;height:auto;max-height:68vh;margin:auto}
+.photo-caption{max-width:28rem;margin:.6rem auto 0;font-size:.97rem}
+body.photo-open{overflow:hidden}
+@media(max-width:700px){
+ .hero-img{object-position:85% center}
+ .job-grid{grid-template-columns:1fr;max-width:26rem;gap:1.8rem}
+ .view-job img{height:clamp(15rem,62vw,20rem)}
+}
+@media(prefers-reduced-motion:reduce){.view-job:hover img,.view-job:focus-visible img{transform:none}}
