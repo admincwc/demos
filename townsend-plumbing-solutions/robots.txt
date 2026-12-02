@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://admincwc.github.io/demos/townsend-plumbing-solutions/sitemap.xml
