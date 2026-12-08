@@ -41,6 +41,15 @@ if (filters) {
     document.querySelector('[data-gallery-status]').textContent = count + ' photographs shown.';
   });
 }
+// Text fields can match :focus-visible even when clicked. Keep their normal
+// border for pointer input and restore the keyboard cue as soon as Tab is used.
+if (document.querySelector('.form')) {
+  const root = document.documentElement;
+  document.addEventListener('pointerdown', () => root.setAttribute('data-pointer-focus', ''), true);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Tab') root.removeAttribute('data-pointer-focus');
+  }, true);
+}
 for (const form of document.querySelectorAll('.form')) {
   const submit = form.querySelector('button[type=submit]');
   const response = form.querySelector('.response');
