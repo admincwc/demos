@@ -44,3 +44,5 @@ if (search) {
 
 const citedItem=new URLSearchParams(location.search).get('item');
 if(citedItem){const message=document.querySelector('.enquiry textarea');if(message&&!message.value)message.value='I would like to enquire about '+citedItem+'.';}
+
+const interest=document.querySelector('#interest');if(interest){const cat=new URLSearchParams(location.search).get('category');if(Array.from(interest.options).some(o=>o.value===cat))interest.value=cat;}
