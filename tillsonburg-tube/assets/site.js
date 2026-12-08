@@ -18,14 +18,36 @@ document.addEventListener('keydown', event => {
 navigation.addEventListener('click', closeMenu);
 matchMedia('(min-width:721px)').addEventListener('change', closeMenu);
 
-const heroImage = document.querySelector('[data-hero-image]');
-const photoChoices = [...document.querySelectorAll('[data-scene]')];
-photoChoices.forEach(button => button.addEventListener('click', () => {
-  const selected = button.dataset.scene;
-  heroImage.src = 'assets/' + selected + '.webp';
-  heroImage.alt = button.dataset.description;
-  photoChoices.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-}));
+const heroSlides = [...document.querySelectorAll('.hero-slides img')];
+if (heroSlides.length > 1) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let currentIndex = 0;
+  let rotationTimer;
+
+  function advancePhoto() {
+    const nextIndex = (currentIndex + 1) % heroSlides.length;
+    heroSlides.forEach((slide, index) => {
+      slide.classList.toggle('is-previous', index === currentIndex);
+      slide.classList.toggle('is-current', index === nextIndex);
+    });
+    currentIndex = nextIndex;
+  }
+
+  function syncRotation() {
+    clearInterval(rotationTimer);
+    if (!document.hidden && !reducedMotion.matches) {
+      rotationTimer = setInterval(advancePhoto, 5000);
+    }
+  }
+
+  Promise.all(heroSlides.map(slide => slide.decode())).then(() => {
+    document.addEventListener('visibilitychange', syncRotation);
+    reducedMotion.addEventListener('change', syncRotation);
+    syncRotation();
+  }).catch(() => {
+    // Keep the cover photo if a slideshow image cannot be decoded.
+  });
+}
 
 const gallery = [...document.querySelectorAll('.gallery-item')];
 const viewer = document.querySelector('.viewer');
