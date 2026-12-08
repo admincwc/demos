@@ -63,3 +63,18 @@ for (const rail of document.querySelectorAll('.cards,.products')) {
         rail.getBoundingClientRect().bottom > 0 && rail.getBoundingClientRect().top < innerHeight) move(1);
   }, 5500);
 }
+
+const lowerPhones = document.querySelectorAll('.arriving-phone');
+if (lowerPhones.length && 'IntersectionObserver' in window) {
+  const phoneObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const number = entry.target.querySelector('.arriving-phone');
+      const rightEdge = number.getBoundingClientRect().right;
+      number.style.setProperty('--phone-start', (-rightEdge - 8) + 'px');
+      number.classList.add('in-view');
+      phoneObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.6 });
+  for (const number of lowerPhones) phoneObserver.observe(number.parentElement);
+}

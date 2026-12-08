@@ -45,3 +45,13 @@ form button[type="submit"]:focus-visible {
 .gallery-controls{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.gallery-controls button{padding:7px 13px;background:white;color:var(--red);border-color:var(--rule);font-size:14px}.gallery-controls button:hover{border-color:var(--red)}
 @media(max-width:850px){.rail,.products.rail{grid-auto-columns:calc((100% - var(--gap))/2)}}
 @media(max-width:620px){.rail{grid-auto-columns:100%}.products.rail{grid-auto-columns:calc((100% - var(--gap))/2)}}
+
+.arriving-phone { display:inline-block; }
+@media (prefers-reduced-motion:no-preference) {
+  .arriving-phone.in-view { animation: lower-phone-arrival 1.15s cubic-bezier(.2,.65,.3,1) both; }
+  @keyframes lower-phone-arrival {
+    from { transform:translateX(var(--phone-start)); opacity:.15; }
+    to { transform:translateX(0); opacity:1; }
+  }
+  a:focus-visible .arriving-phone { animation:none; }
+}
