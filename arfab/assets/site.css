@@ -110,6 +110,9 @@ button,a,input,textarea,select{touch-action:manipulation}
 .fields label{display:flex;flex-direction:column;gap:.36rem;font-weight:600;font-size:.97rem}
 .field-full{grid-column:1/-1}
 input,textarea,select{text-align:center;min-width:0;border:1px solid #9ea6a8;background:#fff;color:#202527;border-radius:2px;padding:.65rem .75rem;width:100%;line-height:1.4;font-weight:400;font-size:1rem}input,select{min-height:46px}textarea{resize:vertical}
+.inquiry :is(input,select,textarea):focus{border-color:#683c17;outline:1px solid #683c17;outline-offset:-1px;box-shadow:none}
+.inquiry button:focus-visible{outline:1px solid #683c17;outline-offset:2px}
+@media (forced-colors:active){.inquiry :is(input,select,textarea):focus,.inquiry button:focus-visible{outline-color:Highlight}}
 select{appearance:none;padding-right:2.1rem;background-image:linear-gradient(45deg,transparent 50%,#4e5658 50%),linear-gradient(135deg,#4e5658 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-repeat:no-repeat}::placeholder{color:#646b6e}
 .submit-row{margin-top:1.1rem;display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap}.submit-row small{color:#4d5557}.status:not(:empty){background:white;padding:1rem;margin-top:1rem;border-left:3px solid #825223}.btn:disabled{opacity:.6}
 .foot{padding-top:clamp(3rem,5vw,5rem);border-top:3px solid #393f41}
