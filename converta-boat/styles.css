@@ -28,7 +28,8 @@ p{text-wrap:pretty}
 .nav-link{appearance:none;display:inline-flex;position:relative;align-items:center;gap:.45rem;padding:.65rem 0;color:var(--ink);text-decoration:none;font-size:1.02rem;font-weight:600;white-space:nowrap;list-style:none}
 summary::-webkit-details-marker{display:none}
 .nav-link::after{content:'';pointer-events:none;position:absolute;bottom:1px;height:5px;left:0;right:0;background:radial-gradient(ellipse at 50% -3px,transparent 6px,#1977aa 6.6px,#1977aa 8px,transparent 8.6px) 0 0/16px 5px repeat-x;visibility:hidden}
-.nav-link:hover::after,.nav-link:focus-visible::after,.nav-link[aria-current]::after,.dropdown[open]>summary::after{visibility:visible}
+.nav-link:hover::after,.nav-link:focus-visible::after,.nav-link[aria-current]::after,.dropdown[open]>summary::after{visibility:visible;animation:nav-wave 1.8s linear infinite}
+@keyframes nav-wave{from{background-position-x:0}to{background-position-x:16px}}
 .dropdown{position:relative}
 .chev{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}
 .dropdown[open] .chev{transform:rotate(225deg);margin-top:4px}
