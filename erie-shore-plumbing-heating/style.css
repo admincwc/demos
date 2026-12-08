@@ -85,3 +85,18 @@ iframe{width:100%;height:285px;border:0}
 @media(prefers-reduced-motion:reduce){.card-photo img{transition:none}}
 .brand img{width:195px;height:auto}
 @media(max-width:760px){.brand img{width:150px}}
+
+form :is(input, select, textarea):focus {
+  border-color: #287348;
+  outline: 1px solid #287348;
+  outline-offset: -1px;
+  box-shadow: none;
+}
+form button:focus-visible {
+  outline: 1px solid #287348;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  form :is(input, select, textarea):focus,
+  form button:focus-visible { outline-color: Highlight; }
+}
