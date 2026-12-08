@@ -114,6 +114,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .contact-info:before{content:"";position:absolute;inset:0;background:linear-gradient(#1a2528ee,#1a2026e6),var(--contact-photo,none) center/cover;z-index:-1}
 .contact-info h3{margin-bottom:1.4rem}.contact-info address{font-style:normal;color:#e3e6e7;line-height:1.55}.contact-info .phone{font:700 2rem/1.2 var(--display);margin:.9rem 0 .3rem}.contact-info .email{font-size:1rem;overflow-wrap:anywhere}.contact-info a:hover{text-decoration:underline}.contact-info .text-link{color:var(--lightmetal);border-color:var(--lightmetal)}
 .form-wrap{padding:clamp(1.5rem,3.5vw,3rem)}.enquiry{display:grid;grid-template-columns:1fr 1fr;gap:.95rem 1.05rem}.enquiry label{display:flex;flex-direction:column;gap:.32rem;font-size:.98rem;font-weight:600}.enquiry input,.enquiry textarea{width:100%;min-width:0;border:1px solid #aeb3b2;border-radius:2px;padding:.55rem .72rem;background:#fff;color:var(--ink);font-size:1rem;line-height:1.45}.enquiry input{height:45px}.enquiry textarea{min-height:105px;resize:vertical}.enquiry .full,.form-actions,.form-note,.feedback{grid-column:1/-1}.form-actions{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}.form-actions small,.form-note{color:#595f62;font-size:.87rem;line-height:1.45}.feedback{color:#714514;font-weight:600}.feedback:empty{display:none}
+/* Mark the active field at its label, keeping the single field border. */
+.enquiry input:focus,
+.enquiry textarea:focus {
+  outline: none;
+}
+.enquiry label:focus-within {
+  color: var(--bronze);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .map-block{text-align:center}.map-block iframe{display:block;border:1px solid var(--line);width:100%;height:330px}.map-block .text-link{margin-top:1.05rem}
 .site-footer{color:#ececeb;background:#1a1e21;border-top:4px solid var(--bronze)}
 .foot-main{display:grid;grid-template-columns:1.25fr .85fr 1fr 1fr;align-items:start;gap:2.2rem;padding:3.8rem 0 3.2rem;text-align:center}
