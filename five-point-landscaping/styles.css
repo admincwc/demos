@@ -7,7 +7,9 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0}img{max-width:100%;height:auto;display:block}figure,h1,h2,h3,p,blockquote{margin:0}a{color:inherit;text-underline-offset:.22em}button,input,select,textarea{font:inherit}
-:focus-visible{outline:3px solid #d67830;outline-offset:4px}::selection{color:#221c15;background:#f2c48c}
+:focus-visible{outline:3px solid #d67830;outline-offset:4px}
+.quote-form button:focus-visible{outline:1px solid #d67830;outline-offset:2px}
+.quote-form :is(input,select,textarea):focus{border-color:var(--maple);outline:1px solid var(--maple);outline-offset:-1px}::selection{color:#221c15;background:#f2c48c}
 .frame{width:min(var(--frame),calc(100% - 7rem));margin-inline:auto}
 h1,h2,h3{line-height:1.07;text-wrap:balance}h1{font-size:clamp(3.1rem,6vw,5.8rem);letter-spacing:-.053em}
 h2{font-size:clamp(2.25rem,4.15vw,3.65rem);letter-spacing:-.044em}h3{font-size:clamp(1.55rem,2.2vw,2.1rem);letter-spacing:-.035em}
