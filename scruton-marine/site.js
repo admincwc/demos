@@ -31,9 +31,11 @@ if (search) {
       item.hidden = Boolean(type.value && item.dataset.type !== type.value) || !item.textContent.toLowerCase().includes(term);
       if (!item.hidden) count++;
     }
-    document.querySelector('#results').textContent = count ? count + (count === 1 ? ' featured listing' : ' featured listings') : 'No matching featured listings. Try another search or browse the full directory below.';
+    document.querySelector('#results').textContent = count ? count + (count === 1 ? ' featured listing' : ' featured listings') : 'No matching featured listings. Try another search or choose a live catalogue category.';
   }
-  type.value = new URLSearchParams(location.search).get('type') || '';
+  const params = new URLSearchParams(location.search);
+  search.value = params.get('q') || '';
+  type.value = params.get('type') || '';
   if (type.selectedIndex < 0) type.selectedIndex = 0;
   search.addEventListener('input',filter);
   type.addEventListener('change',filter);
