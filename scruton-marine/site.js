@@ -41,3 +41,6 @@ if (search) {
   type.addEventListener('change',filter);
   filter();
 }
+
+const citedItem=new URLSearchParams(location.search).get('item');
+if(citedItem){const message=document.querySelector('.enquiry textarea');if(message&&!message.value)message.value='I would like to enquire about '+citedItem+'.';}
