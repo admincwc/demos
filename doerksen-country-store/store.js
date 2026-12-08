@@ -1,16 +1,3 @@
-for (const image of document.querySelectorAll('.product')) {
-  const show = () => { if (image.naturalWidth) image.hidden = false; };
-  image.addEventListener('load', show);
-  if (image.complete) show();
-}
-for (const image of document.querySelectorAll('[data-fallback]')) {
-  const fallback = () => {
-    image.src = image.dataset.fallback;
-    image.alt = 'A scoop resting in a sack of poultry grain';
-  };
-  image.addEventListener('error', fallback, {once:true});
-  if (image.complete && !image.naturalWidth) fallback();
-}
 document.documentElement.classList.add('js');
 for (const img of document.querySelectorAll('.identity img')) {
   function useName() {
@@ -42,11 +29,37 @@ document.querySelector('form').addEventListener('submit', event => {
     'This is a preview. Please call 519-586-3901 to ask the store directly.';
 });
 
-for (const image of document.querySelectorAll('[data-dept-fallback]')) {
-  const useLocalPhoto = () => {
-    image.src = image.dataset.deptFallback;
-    image.alt = '';
-  };
-  image.addEventListener('error', useLocalPhoto, {once:true});
-  if (image.complete && !image.naturalWidth) useLocalPhoto();
+
+for (const rail of document.querySelectorAll('.cards,.products')) {
+  rail.classList.add('rail');
+  const controls = document.createElement('div');
+  controls.className = 'gallery-controls';
+  rail.after(controls);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !motion.matches;
+  function move(direction) {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+    let left = rail.scrollLeft + direction * step;
+    if (direction > 0 && rail.scrollLeft >= max - 2) left = 0;
+    if (direction < 0 && rail.scrollLeft < 2) left = max;
+    rail.scrollTo({left, behavior: motion.matches ? 'instant' : 'smooth'});
+  }
+  function control(label, action) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = label;
+    button.addEventListener('click', action);
+    controls.append(button);
+    return button;
+  }
+  control('Previous', () => move(-1));
+  control('Next', () => move(1));
+  const pause = control(playing ? 'Pause' : 'Play', () => {
+    playing = !playing; pause.textContent = playing ? 'Pause' : 'Play';
+  });
+  motion.addEventListener('change', () => { playing = !motion.matches; pause.textContent = playing ? 'Pause' : 'Play'; });
+  setInterval(() => {
+    if (playing && !document.hidden && !rail.parentElement.matches(':hover,:focus-within') &&
+        rail.getBoundingClientRect().bottom > 0 && rail.getBoundingClientRect().top < innerHeight) move(1);
+  }, 5500);
 }
