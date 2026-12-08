@@ -9,8 +9,10 @@ a{color:inherit;text-underline-offset:.22em}
 a,button,input,textarea{-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #0085a8;outline-offset:4px}
-input:focus-visible,textarea:focus-visible{outline-offset:1px}
+button:focus-visible,a:focus-visible{outline:3px solid #0085a8;outline-offset:4px}
+.enquiry input:focus,.enquiry textarea:focus{border-color:var(--royal);outline:none;box-shadow:none}
+.enquiry :is(a,button):focus-visible{outline-width:1px;outline-offset:2px}
+@media(forced-colors:active){.enquiry input:focus,.enquiry textarea:focus{border-color:Highlight}}
 img{display:block;max-width:100%}
 p,h1,h2,h3,figure,blockquote{margin:0}
 h1,h2,h3,blockquote{font-family:var(--heading);font-weight:700;line-height:1.02}
