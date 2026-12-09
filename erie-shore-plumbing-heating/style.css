@@ -100,3 +100,5 @@ form button:focus-visible {
   form :is(input, select, textarea):focus,
   form button:focus-visible { outline-color: Highlight; }
 }
+
+@media(max-width:1024px){.services,.card-text,.enquiry,.enquiry :is(input,textarea,select),footer{text-align:center}.card-text p,.form-grid p{margin-inline:auto}.submit{align-items:center;justify-content:center}footer .wrap{align-items:center;justify-content:center}.form-grid>*{min-width:0}}@media(max-width:1024px){.preparation,.contact-form,.contact-map,.contact-form :is(input,select,textarea){text-align:center}.contact-form>p,.preparation p{margin-inline:auto}.contact-channels a{flex-direction:column;justify-content:center;text-align:center}.submit{flex-wrap:wrap}.contact-workspace>*,.preparation>*{min-width:0}}
