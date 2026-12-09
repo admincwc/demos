@@ -78,3 +78,12 @@ if (lowerPhones.length && 'IntersectionObserver' in window) {
   }, { threshold: 0.6 });
   for (const number of lowerPhones) phoneObserver.observe(number.parentElement);
 }
+
+(()=>{
+if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal)return;
+const header=document.querySelector('.sitehead'), row=header.querySelector('.brandrow'), original=header.querySelector('#all-links'), quick=row.querySelector('.storequick'), d=document.createElement('dialog'), b=document.createElement('button');
+d.id='store-drawer';d.setAttribute('aria-label','Store navigation');d.innerHTML='<button type="button" class="store-close" aria-label="Close menu">×</button><nav aria-label="Store pages"></nav><div class="store-actions"></div>';
+const n=d.querySelector('nav');for(const a of original.querySelectorAll('a'))n.append(a.cloneNode(true));const visit=document.createElement('a');visit.href='visit.html';visit.textContent='Visit the Store';if(!n.querySelector('[aria-current="page"]'))visit.setAttribute('aria-current','page');n.append(visit);
+for(const a of quick.querySelectorAll('a'))d.querySelector('.store-actions').append(a.cloneNode(true));
+b.className='store-open';b.type='button';b.setAttribute('aria-label','Open menu');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',d.id);b.innerHTML='<i></i><i></i><i></i>';row.append(b);document.body.append(d);header.classList.add('has-drawer');
+b.onclick=()=>{d.showModal();b.setAttribute('aria-expanded','true')};d.querySelector('button').onclick=()=>d.close();d.onclose=()=>{b.setAttribute('aria-expanded','false');if(b.offsetWidth)b.focus()};matchMedia('(max-width:1024px)').addEventListener('change',e=>{if(!e.matches&&d.open)d.close()});})();
