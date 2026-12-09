@@ -18,3 +18,9 @@ form button[type="submit"]:focus-visible {
   outline-offset: 2px;
   box-shadow: none;
 }
+
+@media (max-width: 700px) {
+  .home-offerings h2, .home-three article { text-align: center; }
+  .home-three article { align-items: center; }
+  .home-three p { width: 100%; }
+}
