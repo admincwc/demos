@@ -45,8 +45,8 @@ document.querySelectorAll('form').forEach(form => {
     html:has(#farm-menu[open]){overflow:hidden}
     @media(max-width:1024px){
       .nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;min-height:80px;padding:10px 0}
-      .nav>a{grid-column:2;justify-self:center;margin:0;gap:8px}
-      .nav>a img{width:min(155px,100%);height:auto}.nav .brand span{font-size:26px}.nav .brand small{font-size:10px}
+      .nav>a{grid-column:2;grid-row:1;justify-self:center;justify-content:center;width:155px;max-width:100%;margin:0}.nav>.nav-toggle{grid-row:1}
+      .nav>a img{display:block;width:100%;height:auto}.nav .brand span{font-size:26px}.nav .brand small{font-size:10px}
       .nav>nav,.nav>.call{display:none}
       .nav-toggle{grid-column:3;display:grid;place-content:center;gap:4px;width:44px;height:44px;padding:0;border:0;background:none;color:var(--brand);cursor:pointer}
       .nav-toggle i{display:block;width:19px;height:2px;background:currentColor}
@@ -58,5 +58,3 @@ document.querySelectorAll('form').forEach(form => {
   drawer.addEventListener('close', () => { open.setAttribute('aria-expanded', 'false'); if (open.offsetWidth) open.focus(); });
   matchMedia('(max-width:1024px)').addEventListener('change', e => { if (!e.matches && drawer.open) drawer.close(); });
 })();
-
-
