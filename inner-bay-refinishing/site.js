@@ -51,3 +51,12 @@ if (viewer && typeof viewer.showModal === 'function') {
   });
   viewer.addEventListener('close', () => opener?.focus());
 }
+
+(()=>{
+if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal)return;
+const row=document.querySelector('.head'),primary=row.querySelector('nav'),d=document.createElement('dialog'),b=document.createElement('button');
+d.id='bay-nav';d.setAttribute('aria-label','Shop navigation');d.innerHTML='<button type="button" class="bay-close" aria-label="Close menu">×</button>';const n=primary.cloneNode(true);d.append(n);
+b.type='button';b.className='bay-toggle';b.setAttribute('aria-label','Open menu');b.setAttribute('aria-controls',d.id);b.setAttribute('aria-expanded','false');b.innerHTML='<i></i><i></i><i></i>';row.append(b);row.classList.add('compact-ready');document.body.append(d);
+const mark=()=>{const base=primary.querySelector('[aria-current="page"]')?.getAttribute('href');const section=document.querySelector('#team,#gallery');const box=section?.getBoundingClientRect();const active=box&&box.top<innerHeight*.48&&box.bottom>innerHeight*.48?base+'#'+section.id:base;for(const a of n.querySelectorAll('a')){if(a.getAttribute('href')===active)a.setAttribute('aria-current',active===base?'page':'location');else a.removeAttribute('aria-current')}};
+b.onclick=()=>{mark();d.showModal();b.setAttribute('aria-expanded','true')};d.querySelector('button').onclick=()=>d.close();n.addEventListener('click',e=>{if(e.target.closest('a'))d.close()});d.onclose=()=>{b.setAttribute('aria-expanded','false');if(b.offsetWidth)b.focus()};matchMedia('(max-width:1024px)').addEventListener('change',e=>{if(!e.matches&&d.open)d.close()});
+})();
