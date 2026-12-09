@@ -19,3 +19,5 @@ form button:focus-visible {
   outline-offset: 2px;
   box-shadow: none;
 }
+
+@media(max-width:1024px){.welcome,.feature,.serviceband,.gallerysection,.visit,.contact,.section,footer{text-align:center}.serviceband .wrap{flex-direction:column;align-items:center}.hours,.footgrid nav,.review blockquote{margin-inline:auto}.hours{text-align:start}.review blockquote{border-left:0;border-top:3px solid var(--red);padding:18px 0}.contact form :is(input:not([type=file]),textarea,select){text-align:center}.attachment input{max-width:100%;width:fit-content;justify-self:center}.fields>*,.contactgrid>*,.feature>*,.catalog>a,.footgrid>*{min-width:0}.contact a,footer a,.catalog strong{overflow-wrap:anywhere}.contact form .btn{justify-self:center}.footgrid nav{width:100%}.gallerysection details{text-align:center}}@media(max-width:540px){.catalog:not(.parts-grid){grid-template-columns:minmax(0,1fr)}.parts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
