@@ -348,8 +348,4 @@ footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);p
  .builder-heading small{margin-bottom:8px}
 }
 
-.about-build>img{aspect-ratio:16/10}
-.about-build figcaption{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:20px}
-.about-build a{width:clamp(86px,7.5vw,110px)}
-.about-build a:first-child{padding:3px}
-.about-build figcaption img{aspect-ratio:1;height:auto;object-fit:contain}
+#rebuilding{background:#000}
