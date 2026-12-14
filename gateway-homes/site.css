@@ -18,8 +18,8 @@ nav>a:hover:after,nav>a[aria-current]:after,.sub>button.active:before,.sub>butto
 nav [aria-current],.active,nav a:hover,.phone svg,.under,small,.cards b{color:var(--red)}
 .sub{position:relative}
 .sub button:after{content:'';display:inline-block;width:6px;height:6px;transform:rotate(45deg);border:solid;border-width:0 1.5px 1.5px 0;margin:0 0 3px 9px}
-.sub div{display:none;background:white;position:absolute;left:-22px;width:205px;padding:12px 22px;text-align:left;box-shadow:0 12px 24px #0002;border-top:2px solid var(--red)}
-.sub [aria-expanded=true]+div{display:grid;gap:12px}
+.sub div{display:none;background:white;position:absolute;top:100%;left:-18px;width:184px;text-align:left;box-shadow:0 10px 22px #17101124}
+.sub [aria-expanded=true]+div{display:grid;gap:0}
 .phone{gap:9px;white-space:nowrap;font-weight:700}
 .btn{background:var(--red);color:white;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 29px;font-size:16px;font-weight:650;border-radius:4px;transition:.24s}
 .btn:hover{background:#761027;transform:translateY(-2px)}
@@ -179,8 +179,15 @@ dialog img{max-width:100%}
 .home{padding-block:42px}
 .truss{display:block;width:88px;margin:0 auto 10px}
 .intro small{font-size:clamp(12px,1.1vw,16px);letter-spacing:.14em;text-shadow:0 1px 6px #0009}
-.sub div{padding:8px 0;gap:0}
-.sub div a{padding:10px 22px}
+@media(min-width:1031px){
+ nav,.sub{height:100%}
+ .sub{display:flex;align-items:center}
+ .sub>button[aria-expanded=true]{color:var(--red)}
+ .sub div{border-radius:0 0 7px 7px;overflow:hidden;border-top:1px solid #eee}
+ .sub div a{padding:11px 18px;font-size:14px;line-height:19px;font-weight:500}
+ .sub div a+a{border-top:1px solid #eee}
+ .sub div a[aria-current]{font-weight:650}
+}
 .sub div a:hover,.sub div a:focus-visible{background:#f8f1f3}
 .sub button:after{transition:transform .2s}
 .sub button[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:0}
