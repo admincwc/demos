@@ -145,11 +145,10 @@ header .btn{padding:8px 12px;font-size:13px;min-height:39px}
 .controls{bottom:18px}
 .controls span{width:56px}
 .controls button{width:42px;height:42px}
-.cards,.feature,.quotes,form{grid-template-columns:1fr;gap:24px}
+.cards,.quotes,form{grid-template-columns:1fr;gap:24px}
 .cards{gap:42px}
 .cards a div{margin-bottom:18px}
 .cards p{margin:12px 0}
-.feature>img{order:0}
 .gallery{grid-template-columns:1fr 1fr;gap:8px}
 .gallery img{aspect-ratio:4/5}
 .gallery button:last-child:nth-child(odd){grid-column:1/-1}
@@ -212,7 +211,7 @@ dialog img{max-width:100%}
  nav :is(a,button):focus-visible{outline:1px solid white;outline-offset:2px}
  nav .mobile-contact:hover{color:white}
  nav [aria-current]{font-weight:700}
- nav .mobile-contact{display:inline-flex;margin-top:24px;border:0;color:white}
+ nav .mobile-contact{display:flex;width:fit-content;min-height:46px;padding:10px 24px;margin:24px auto 0 0;border:0;color:white;font-size:15px;font-weight:600}
  nav .mobile-contact[aria-current]{outline:1px solid white;outline-offset:4px}
 }
 @media(max-width:740px){header .wrap{height:72px}.intro small{font-size:11px;letter-spacing:.1em}.truss{width:72px}}
@@ -331,8 +330,6 @@ footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);p
  .hero .actions .btn{width:min(100%,255px);padding-inline:8px}
  .direct a{justify-content:center}
  .loss-hero p{max-width:380px}
- .rebuild-intro .feature>img{aspect-ratio:16/10}
- .rebuild-intro .feature>div{grid-row:1}
 }
 
 /* Gateway's service credentials */
@@ -351,3 +348,9 @@ footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);p
 }
 
 
+
+@media(max-width:1030px){
+ .feature{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,36px);max-width:720px;margin-inline:auto}
+ .feature>img{grid-row:1;order:0;aspect-ratio:16/10;max-height:400px}
+ .feature>div{grid-row:2;max-width:640px;margin-inline:auto}
+}
