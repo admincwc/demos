@@ -103,7 +103,7 @@ iframe{display:block;width:100%;border:0;height:400px}
 footer{border-top:5px solid var(--red);font-size:15px}
 footer .wrap{grid-template-columns:1.2fr 1fr 1fr 1.3fr;padding:65px 0 46px}
 footer a,footer .phone{display:block;margin:7px auto}
-footer svg{display:none}
+.connect svg{display:block}
 footer h3{font-size:20px;margin:8px 0 19px}
 aside{border-top:1px solid #ffffff26;padding:18px;color:#ccc;font-size:14px}
 dialog{position:fixed;background:transparent;border:0;color:white;width:100%;height:100%;max-width:none;max-height:none;padding:0}
@@ -189,7 +189,7 @@ dialog img{max-width:100%}
  header{position:sticky;top:0}
  header .wrap{position:relative;justify-content:center;height:82px}
  header .wrap>.btn{display:none}
- header .logo{margin:0;width:min(57vw,220px)}
+ header .logo{margin:0;width:min(53vw,202px)}
  #menu{position:absolute;right:-8px;width:44px;padding:0 10px;gap:5px;color:#363638}
  body.menu-open{overflow:hidden}
  header nav{position:fixed;inset:0;background:#101114;color:white;height:100dvh;max-height:none;overflow:auto;padding:65px max(6vw,24px) 50px;text-align:left;white-space:normal;overscroll-behavior:contain}
