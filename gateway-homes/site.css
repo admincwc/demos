@@ -269,19 +269,55 @@ footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);p
  .details a{margin:auto;overflow-wrap:anywhere}
 }
 
-/* Gateway's service credentials */
-.services-intro{padding-top:clamp(28px,3vw,46px)}
-.builder-heading{display:flex;align-items:center;justify-content:center;gap:clamp(26px,4vw,64px);margin-bottom:clamp(28px,3vw,44px)}
-.builder-heading .heading{margin:0}
-.builder-heading a{display:block;width:clamp(94px,8vw,122px)}
-.builder-heading img{height:auto;aspect-ratio:1;object-fit:contain}
-.builder-heading a:first-child{padding:3px}
-@media(max-width:700px){
- .builder-heading{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
- .builder-heading .heading{grid-area:1/1/2/3}
- .builder-heading a{width:86px}
- .builder-heading a:first-child{justify-self:end}
- .builder-heading small{margin-bottom:8px}
-}
 .google-reviews{background:#000;color:#fff;padding:clamp(36px,4vw,64px) 0}
 .google-reviews small{color:#ff94a9}
+
+/* Rebuild Response */
+@media(min-width:1031px) and (max-width:1420px){
+ header .phone{display:none}
+ nav{gap:clamp(14px,1.55vw,22px)}
+ header .wrap{gap:1.25vw}
+}
+@media(min-width:1031px) and (max-width:1140px){
+ header .wrap{width:96%}
+ header .btn{padding-inline:14px}
+ nav{gap:12px}
+}
+@media(min-width:1421px){nav{gap:1.45vw}header .wrap{gap:1.55vw}}
+@media(min-width:1031px){nav .fire-link{color:var(--red)}}
+.home,.loss-hero{height:auto;min-height:clamp(565px,73svh,800px);padding:48px 4%}
+.home h1,.loss-hero h1{font-size:clamp(43px,5vw,88px);line-height:1.06}
+.top-badges{display:flex;justify-content:center;align-items:center;gap:20px;margin-bottom:26px}
+.top-badges a{width:clamp(94px,7.8vw,120px);border-radius:50%;background:white;padding:3px;box-shadow:0 3px 14px #0004;transition:transform .25s}
+.top-badges a:hover{transform:translateY(-3px)}
+.top-badges img{object-fit:contain;aspect-ratio:1;height:auto}
+.home p,.loss-hero p{max-width:46em;text-shadow:0 1px 6px #0009}
+.loss-hero p{max-width:35em}
+.loss-hero:after{background:#12141bb0}
+.rebuild-intro .heading{margin-bottom:18px}
+.rebuild-intro h2{font-size:clamp(32px,3.1vw,49px)}
+.rebuild-intro h2 a:hover{color:var(--red)}
+.cert{display:block;color:var(--red);font-size:18px;line-height:1.4;text-wrap:balance}
+.rebuild-intro .btn{margin-top:10px}
+.services-intro{background:#faf9f7}
+.services-intro+.soft{background:white}
+#rebuilding,#insurance-restoration{scroll-margin-top:95px}
+.loss-faq .wrap{max-width:850px;text-align:left}
+.loss-faq .heading{text-align:center}
+.loss-faq details{border-bottom:1px solid #ddd;padding:18px 0}
+.loss-faq summary{cursor:pointer;font-weight:600;font-size:19px}
+.loss-faq summary::marker{color:var(--red)}
+.loss-faq details p{margin:10px 0 0}
+.enquiry .direct a{min-width:0}
+@media(max-width:740px){
+ .home,.loss-hero{padding:36px 5%;min-height:clamp(535px,76svh,650px)}
+ .home h1,.loss-hero h1{font-size:clamp(33px,9.4vw,53px)}
+ .home h1 br{display:none}
+ .top-badges{gap:14px;margin-bottom:22px}
+ .top-badges a{width:82px}
+ .hero .actions .btn{width:min(100%,255px);padding-inline:8px}
+ .direct a{justify-content:center}
+ .loss-hero p{max-width:380px}
+ .rebuild-intro .feature>img{aspect-ratio:16/10}
+ .rebuild-intro .feature>div{grid-row:1}
+}
