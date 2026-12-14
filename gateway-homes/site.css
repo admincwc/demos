@@ -304,10 +304,21 @@ footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);p
 #rebuilding,#insurance-restoration{scroll-margin-top:95px}
 .loss-faq .wrap{max-width:850px;text-align:left}
 .loss-faq .heading{text-align:center}
-.loss-faq details{border-bottom:1px solid #ddd;padding:18px 0}
-.loss-faq summary{cursor:pointer;font-weight:600;font-size:19px}
-.loss-faq summary::marker{color:var(--red)}
-.loss-faq details p{margin:10px 0 0}
+.loss-faq details{border-bottom:1px solid #ddd}
+.loss-faq summary{display:block;list-style:none;position:relative;cursor:pointer;font-size:19px;line-height:1.4;font-weight:600;padding:21px 42px 21px 0}
+.loss-faq summary::-webkit-details-marker{display:none}
+.loss-faq summary::before,.loss-faq summary::after{content:"";position:absolute;right:6px;top:calc(50% - 1px);width:18px;height:2px;background:currentColor;border-radius:1px}
+.loss-faq summary::after{transform:rotate(90deg)}
+.loss-faq details[open]>summary{color:var(--red)}
+.loss-faq details[open]>summary::after{transform:rotate(0)}
+.loss-faq summary:focus-visible{outline:1px solid var(--red);outline-offset:3px}
+.loss-faq details p{margin:0;padding:0 28px 22px 0}
+@media(prefers-reduced-motion:no-preference){
+ .loss-faq summary{transition:color .2s}
+ .loss-faq summary::after{transition:transform .22s ease}
+ .loss-faq details[open] p{animation:faq-in .24s ease-out}
+ @keyframes faq-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+}
 .enquiry .direct a{min-width:0}
 @media(max-width:740px){
  .home,.loss-hero{padding:36px 5%;min-height:clamp(535px,76svh,650px)}
