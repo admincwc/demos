@@ -174,3 +174,90 @@ header .wrap{white-space:nowrap}
 @media(max-width:370px){header .wrap{gap:9px}header .btn{font-size:12px;padding:7px 8px}}
 dialog img{max-width:100%}
 @media(max-height:600px) and (orientation:landscape){dialog img{height:67svh}}
+
+/* Gateway roofline and navigation */
+.home{padding-block:42px}
+.truss{display:block;width:88px;margin:0 auto 10px}
+.intro small{font-size:clamp(12px,1.1vw,16px);letter-spacing:.14em;text-shadow:0 1px 6px #0009}
+.sub div{padding:8px 0;gap:0}
+.sub div a{padding:10px 22px}
+.sub div a:hover,.sub div a:focus-visible{background:#f8f1f3}
+.sub button:after{transition:transform .2s}
+.sub button[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:0}
+#dismiss,.mobile-contact{display:none}
+@media(max-width:1030px){
+ header{position:sticky;top:0}
+ header .wrap{position:relative;justify-content:center;height:82px}
+ header .wrap>.btn{display:none}
+ header .logo{margin:0;width:min(57vw,220px)}
+ #menu{position:absolute;right:-8px;width:44px;padding:0 10px;gap:5px;color:#363638}
+ body.menu-open{overflow:hidden}
+ header nav{position:fixed;inset:0;background:#101114;color:white;height:100dvh;max-height:none;overflow:auto;padding:65px max(6vw,24px) 50px;text-align:left;white-space:normal;overscroll-behavior:contain}
+ #menu[aria-expanded=true]+nav{animation:drawer .24s ease-out}
+ @keyframes drawer{from{transform:translateX(8%);opacity:0}to{transform:none;opacity:1}}
+ #dismiss{display:grid;place-items:center;position:absolute;right:calc(max(6vw,24px) - 12px);top:10px;width:44px;height:44px;font:32px/1 Arial}
+ nav>a,.sub button,.sub div a{border:0;border-bottom:1px solid #ffffff29;padding:15px 6px;font-size:16px;font-weight:400}
+ .sub button:after{float:right;margin:8px 8px 0 0;width:8px;height:8px}
+ .sub div{background:#ffffff08;color:white;padding:0 0 0 22px;width:100%}
+ .sub div a{padding:14px 4px}
+ .sub div a:hover,.sub div a:focus-visible{background:#ffffff0d}
+ nav a:hover,nav [aria-current],nav .active{color:#ff92a6}
+ nav [aria-current]{font-weight:700}
+ nav .mobile-contact{display:inline-flex;margin-top:24px;border:0;color:white}
+ nav .mobile-contact[aria-current]{outline:1px solid white;outline-offset:4px}
+}
+@media(max-width:740px){header .wrap{height:72px}.intro small{font-size:11px;letter-spacing:.1em}.truss{width:72px}}
+
+/* Project consultation */
+.enquiry{background:linear-gradient(105deg,#0c0d10f2,#121419ce 50%,#15171bd4),url(images/52.webp) center/cover;color:white}
+.wrap.contact{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(375px,470px);gap:8%;align-items:center}
+.consult-copy{text-align:left}
+.consult-copy .truss{margin:0 0 20px;width:105px}
+.consult-copy h2{max-width:17ch}
+.consult-copy p{color:#eeedef;font-size:18px;line-height:1.65;margin:24px 0}
+.direct{display:grid;gap:12px;border-top:1px solid #ffffff47;padding-top:24px;justify-items:start}
+.direct a{display:inline-flex;align-items:center;gap:14px;max-width:100%;overflow-wrap:anywhere}
+.direct a:first-child{font-size:23px;font-weight:700}
+.direct svg{flex:none}
+.contact form{display:flex;flex-direction:column;background:#fff;border-top:5px solid var(--red);border-radius:7px;color:var(--ink);padding:32px;gap:13px;box-shadow:0 14px 45px #0003;text-align:center;width:100%;max-width:470px;margin:auto}
+form h3{margin:0 0 9px;font-size:clamp(24px,2.1vw,30px)}
+.contact label{position:relative}
+.contact label svg{position:absolute;left:15px;top:15px;width:18px;height:18px;color:#68666a;pointer-events:none}
+.contact label:focus-within svg{color:var(--red)}
+.contact input,.contact textarea{padding:10px 14px 10px 44px;line-height:26px;margin:0;background:#fcfbfb}
+.contact input::placeholder,.contact textarea::placeholder{color:#67656a;opacity:1}
+.contact input:focus,.contact textarea:focus{background:white;border:1px solid var(--red);box-shadow:none;outline:none}
+.contact form span{margin:0;line-height:1.35}
+.contact .btn{gap:11px}
+.contact .btn svg{width:26px;height:26px}
+@media(prefers-reduced-motion:no-preference){
+ form .btn:is(:hover,:focus-visible) path{stroke-dasharray:1;animation:frame-house .92s ease-in-out both}
+ @keyframes frame-house{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@media(max-width:900px){
+ .wrap.contact{grid-template-columns:1fr;gap:36px}
+ .consult-copy{text-align:center;max-width:540px;margin:auto}
+ .consult-copy h2,.consult-copy .truss{margin-inline:auto}
+ .direct{justify-items:center;gap:9px}
+ .contact input,.contact textarea{text-align:center;padding-inline:38px}
+}
+@media(max-width:520px){.contact form{padding:24px 16px}.consult-copy p{font-size:16px}.contact label svg{left:11px}.direct a{font-size:15px;gap:8px}}
+
+/* Compact signature */
+footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);padding:36px 5%}
+.base{display:flex;align-items:center;justify-content:space-between;gap:40px;max-width:1140px;margin:auto}
+.base a{margin:0}
+.base .brand{width:min(26vw,285px);filter:brightness(0) invert(1)}
+.details{text-align:left;line-height:1.65;border-left:1px solid #ffffff50;padding-left:4%;flex:1}
+.details strong{font-size:18px}
+.details a{width:fit-content}
+.connect h3{font-size:22px;margin:0 0 13px;letter-spacing:-.02em}
+.connect div{display:flex;gap:9px;justify-content:center}
+.connect a{width:46px;height:46px;display:grid;place-items:center;border:1px solid #ffffff38;background:#ffffff19;border-radius:5px;transition:.25s}
+.connect a:hover,.connect a:focus-visible{background:#fff;color:var(--red);transform:translateY(-3px)}
+@media(max-width:850px){
+ .base{flex-direction:column;gap:22px}
+ .base .brand{width:min(70vw,260px)}
+ .details{border:0;text-align:center;padding:0}
+ .details a{margin:auto;overflow-wrap:anywhere}
+}
