@@ -268,3 +268,20 @@ footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);p
  .details{border:0;text-align:center;padding:0}
  .details a{margin:auto;overflow-wrap:anywhere}
 }
+
+/* Gateway's service credentials */
+.services-intro{padding-top:clamp(28px,3vw,46px)}
+.builder-heading{display:flex;align-items:center;justify-content:center;gap:clamp(26px,4vw,64px);margin-bottom:clamp(28px,3vw,44px)}
+.builder-heading .heading{margin:0}
+.builder-heading a{display:block;width:clamp(94px,8vw,122px)}
+.builder-heading img{height:auto;aspect-ratio:1;object-fit:contain}
+.builder-heading a:first-child{padding:3px}
+@media(max-width:700px){
+ .builder-heading{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+ .builder-heading .heading{grid-area:1/1/2/3}
+ .builder-heading a{width:86px}
+ .builder-heading a:first-child{justify-self:end}
+ .builder-heading small{margin-bottom:8px}
+}
+.google-reviews{background:#000;color:#fff;padding:clamp(36px,4vw,64px) 0}
+.google-reviews small{color:#ff94a9}
