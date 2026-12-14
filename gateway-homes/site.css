@@ -314,6 +314,11 @@ footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);p
 .loss-faq details[open]>summary::after{transform:rotate(0)}
 .loss-faq summary:focus-visible{outline:1px solid var(--red);outline-offset:3px}
 .loss-faq details p{margin:0;padding:0 28px 22px 0}
+@media(max-width:1030px){
+ .loss-faq .wrap{text-align:center}
+ .loss-faq summary{padding-inline:32px;text-wrap:balance}
+ .loss-faq details p{padding-inline:clamp(6px,2vw,20px);max-width:66ch;margin-inline:auto}
+}
 @media(prefers-reduced-motion:no-preference){
  .loss-faq summary{transition:color .2s}
  .loss-faq summary::after{transition:transform .22s ease}
