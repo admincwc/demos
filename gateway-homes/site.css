@@ -359,3 +359,7 @@ footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);p
  .feature>img{grid-row:1;order:0;aspect-ratio:16/10;max-height:400px}
  .feature>div{grid-row:2;max-width:640px;margin-inline:auto}
 }
+
+.profile-link{gap:10px;max-width:100%;line-height:1.4;text-wrap:balance}
+.profile-link svg{flex:none}
+@media(max-width:480px){.profile-link{padding-inline:14px;font-size:15px}}
