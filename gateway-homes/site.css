@@ -141,7 +141,7 @@ header .btn{padding:8px 12px;font-size:13px;min-height:39px}
 .hero small{font-size:11px;letter-spacing:.16em}
 .hero p{max-width:340px;margin:19px auto 24px;font-size:17px}
 .actions{flex-direction:column;gap:12px}
-.actions .btn{width:215px;min-height:48px}
+.actions .btn{width:222px;padding:10px 12px;min-height:48px}
 .controls{bottom:18px}
 .controls span{width:56px}
 .controls button{width:42px;height:42px}
