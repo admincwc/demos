@@ -15,7 +15,7 @@ nav{margin:auto;gap:clamp(16px,1.85vw,36px)}
 nav>a,.sub>button{position:relative;padding:16px 0}
 nav>a:after,.sub>button:before{content:'';position:absolute;bottom:8px;height:2px;background:var(--red);left:0;right:0;transform:scaleX(0);transition:transform .24s}
 nav>a:hover:after,nav>a[aria-current]:after,.sub>button.active:before,.sub>button:hover:before{transform:scaleX(1)}
-nav [aria-current],.active,nav a:hover,.phone svg,.under,small,.cards b{color:var(--red)}
+nav [aria-current],.active,nav a:hover,.phone svg,small{color:var(--red)}
 .sub{position:relative}
 .sub button:after{content:'';display:inline-block;width:6px;height:6px;transform:rotate(45deg);border:solid;border-width:0 1.5px 1.5px 0;margin:0 0 3px 9px}
 .sub div{display:none;background:white;position:absolute;top:100%;left:-18px;width:184px;text-align:left;box-shadow:0 10px 22px #17101124}
@@ -55,11 +55,15 @@ h2{font-size:clamp(36px,3.6vw,60px)}
 h3{font-size:clamp(23px,2vw,31px)}
 .block p,footer p{margin:16px auto;color:#54565b;text-wrap:pretty}
 .cards,.gallery,.steps,.quotes,footer .wrap,.feature,.contact,form{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.cards a{display:flex;flex-direction:column;align-items:center}
-.cards a div{width:100%;overflow:hidden;margin-bottom:25px}
+.cards article{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0}
+.cards article div{width:100%;overflow:hidden;margin-bottom:25px}
 .cards img,.gallery img{aspect-ratio:4/3;transition:transform .55s}
-.cards a:hover img,.gallery button:hover img{transform:scale(1.045)}
-.cards b,.under{margin-top:auto;border-bottom:1px solid;font-size:16px;font-weight:650}
+.cards article:hover img,.gallery button:hover img{transform:scale(1.045)}
+.cards .btn{margin-top:auto;padding-inline:clamp(12px,1.6vw,26px);max-width:100%;line-height:1.35;text-wrap:balance}
+.cards .btn::after{content:"";position:absolute;inset:0}
+.cards article .btn:hover{transform:none;background:#761027}
+.cards article p{margin-bottom:24px}
+@media(min-width:741px) and (max-width:900px){.cards .btn{font-size:15px;padding-inline:9px}}
 .soft{background:var(--soft)}
 .gallery{gap:14px;margin-bottom:32px}
 .gallery button{overflow:hidden;position:relative}
@@ -80,18 +84,17 @@ h3{font-size:clamp(23px,2vw,31px)}
 .feature .btn,.badge{margin-top:20px}
 .badge{gap:16px;font-weight:600}
 .badge img{width:82px}
-.badge .under{margin:0}
 .dark,footer{background:var(--black);color:white}
 .dark small,footer p,.dark p{color:#dbdbdb}
 blockquote{font-size:clamp(21px,2vw,30px);max-width:860px;margin:0 auto 24px;line-height:1.5}
 blockquote strong{display:block;margin-top:20px;font-size:16px}
-.dark .under{color:white}
 .quotes blockquote{background:var(--soft);padding:40px 8%;font-size:20px;margin:0;border-top:3px solid var(--red)}
 .steps{grid-template-columns:repeat(4,1fr)}
 .steps small{font-size:24px}
 .contact{grid-template-columns:4fr 6fr}
 .contact .phone{font-size:24px;display:inline-flex}
-.contact a:hover,footer a:hover{text-decoration:underline}
+.direct a,.details a{border-radius:4px;transition:background-color .2s,box-shadow .2s}
+.direct a:is(:hover,:focus-visible),.details a:is(:hover,:focus-visible){background:#ffffff1a;box-shadow:0 0 0 4px #ffffff1a}
 form{text-align:left;font-size:15px;gap:16px}
 label{font-weight:600}
 input,textarea{display:block;width:100%;margin-top:5px;border:1px solid #cbcacf;padding:12px;border-radius:3px;font-weight:400;background:white;font-size:16px;resize:vertical}
@@ -147,7 +150,7 @@ header .btn{padding:8px 12px;font-size:13px;min-height:39px}
 .controls button{width:42px;height:42px}
 .cards,.quotes,form{grid-template-columns:1fr;gap:24px}
 .cards{gap:42px}
-.cards a div{margin-bottom:18px}
+.cards article div{margin-bottom:18px}
 .cards p{margin:12px 0}
 .gallery{grid-template-columns:1fr 1fr;gap:8px}
 .gallery img{aspect-ratio:4/5}
