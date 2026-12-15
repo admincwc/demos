@@ -79,7 +79,34 @@ function swipe(el,buttons){
  el.ontouchend=e=>{const x=e.changedTouches[0].clientX-start.clientX;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(e.changedTouches[0].clientY-start.clientY))buttons[x<0?1:0].click()}
 }
 swipe(dialog,[prev,next]);
-all('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('span').textContent='Your message was not sent. This is a demo. Call Frank at 519-240-2097.'});
+all('form').forEach(form=>{
+ const status=form.querySelector('[role="status"]'),submit=form.querySelector('[type="submit"]');
+ if(location.hostname.endsWith('.github.io') || location.protocol==='file:'){
+  form.onsubmit=e=>e.preventDefault();
+  submit.disabled=true;
+  status.textContent='Preview only. Call 519-240-2097 or email Frank.gatewayhomes@gmail.com.';
+  return;
+ }
+ const start=()=>{form.elements.namedItem('started').value=Math.floor(Date.now()/1000)};
+ start();
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  if(submit.disabled)return;
+  submit.disabled=true;
+  status.textContent='Sending…';
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),22000);
+  try{
+   const response=await fetch(form.action,{method:'POST',body:new FormData(form),signal:controller.signal,redirect:'error'});
+   if(response.status===429){status.textContent='Please wait 15 minutes or call Frank at 519-240-2097.';return}
+   if(!response.ok || (await response.json()).ok!==true)throw Error();
+   form.reset();start();
+   status.textContent='Thank you. Your message has been sent to Frank.';
+  }catch{
+   status.textContent='We couldn’t confirm delivery. Please call Frank at 519-240-2097 or email Frank.gatewayhomes@gmail.com.';
+  }finally{clearTimeout(timeout);submit.disabled=false}
+ };
+});
 if('IntersectionObserver' in window){
  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');obs.unobserve(e.target)}}));
  all('.reveal').forEach(el=>obs.observe(el))
