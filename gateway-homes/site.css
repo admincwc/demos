@@ -366,3 +366,28 @@ footer{border:0;background:linear-gradient(112deg,#77142b,#97152f 58%,#811329);p
 .profile-link{gap:10px;max-width:100%;line-height:1.4;text-wrap:balance}
 .profile-link svg{flex:none}
 @media(max-width:480px){.profile-link{padding-inline:14px;font-size:15px}}
+
+/* Sticky consultation bar and navigation */
+header{background:#890b22;color:white}
+.call-strip{display:flex;align-items:center;justify-content:center;min-height:47px;padding:7px 10px;background:#000;color:white;font-size:16px;font-weight:500;line-height:1.35;gap:.35em}
+.call-strip strong{white-space:nowrap;font-weight:650}
+.call-strip:focus-visible{outline:2px solid white;outline-offset:-4px}
+.menu-open .call-strip{visibility:hidden}
+header #menu{color:white}
+@media(min-width:1031px){
+ header .wrap{width:min(94%,1280px);height:106px;font-size:clamp(14px,1.1vw,16px)}
+ header .logo{width:clamp(176px,16vw,228px);flex:none}
+ header nav{margin:0 0 0 auto;gap:clamp(12px,1.5vw,25px)}
+ header nav>a.fire-link,header nav>a,header nav>a:hover,header nav>a[aria-current],header nav .sub>button:is(.active,:hover,[aria-expanded=true]){color:white}
+ header nav>a:after,header nav .sub>button:before{background:white}
+ header nav .sub div{color:var(--ink)}
+ header .wrap>.btn{background:white;color:#890b22;min-height:43px;padding:9px clamp(13px,1.35vw,23px);font-size:inherit}
+ header .wrap>.btn:hover{background:black;color:white}
+}
+@media(max-width:640px){
+ .call-strip{font-size:14px;min-height:40px}
+ .call-strip span{display:none}
+}
+@media(max-width:355px){.call-strip{font-size:12px}}
+html{scroll-padding-top:153px}
+@media(max-width:1030px){html{scroll-padding-top:129px}}
