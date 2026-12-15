@@ -37,7 +37,8 @@ aside a{border-bottom:1px solid #666}
 .enquiry{display:grid;grid-template-columns:1fr 1.38fr;gap:5%;align-items:center;text-align:left;background:linear-gradient(90deg,#080a0ce8,#141517aa),url(piano.jpg) center/cover;color:white;padding:60px 5%}
 .enquiry p{margin:18px 0 26px;text-wrap:pretty}
 .direct{border-top:1px solid #fff6;padding-top:19px;display:grid;gap:8px;justify-items:start}
-.direct a:first-child{font-size:24px;font-weight:600}
+.direct{gap:17px}.direct strong{display:block;font-size:15px;line-height:1.35;font-weight:500;color:#ddd;margin-bottom:3px}.direct a{font-weight:600;font-size:20px;line-height:1.4;display:inline-block}.direct a.sms{font-size:14px;border:1px solid #fff9;border-radius:4px;padding:2px 10px;margin-left:9px;vertical-align:2px}.direct a.sms:hover{background:white;color:#171717;text-decoration:none}.direct a[href^="mailto"]{font-size:clamp(15px,1.85vw,18px);overflow-wrap:anywhere}.direct>div{min-width:0;max-width:100%}
+
 .direct a:hover,.details a:hover{text-decoration:underline}
 form{display:grid;gap:15px;background:white;color:#222;padding:30px;border-radius:9px;box-shadow:0 12px 28px #0002;min-width:0}
 form h3,form span{text-align:center}
