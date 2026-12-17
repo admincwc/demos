@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gatewayhomes.info/sitemap.xml
