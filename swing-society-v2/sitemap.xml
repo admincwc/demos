@@ -1,1 +1,11 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://swingsociety.ca/</loc></url><url><loc>https://swingsociety.ca/golf-simulators.html</loc></url><url><loc>https://swingsociety.ca/memberships.html</loc></url><url><loc>https://swingsociety.ca/golf-lessons.html</loc></url><url><loc>https://swingsociety.ca/visit.html</loc></url><url><loc>https://swingsociety.ca/golf-simulators-ottawa/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://admincwc.github.io/demos/swing-society-v2/</loc></url>
+  <url><loc>https://admincwc.github.io/demos/swing-society-v2/golf-simulators-ottawa/</loc></url>
+  <url><loc>https://admincwc.github.io/demos/swing-society-v2/golf-simulators.html</loc></url>
+  <url><loc>https://admincwc.github.io/demos/swing-society-v2/golf-lessons.html</loc></url>
+  <url><loc>https://admincwc.github.io/demos/swing-society-v2/memberships.html</loc></url>
+  <url><loc>https://admincwc.github.io/demos/swing-society-v2/events.html</loc></url>
+  <url><loc>https://admincwc.github.io/demos/swing-society-v2/visit.html</loc></url>
+  <url><loc>https://admincwc.github.io/demos/swing-society-v2/shop.html</loc></url>
+</urlset>

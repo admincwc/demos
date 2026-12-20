@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://swingsociety.ca/sitemap.xml
+Sitemap: https://admincwc.github.io/demos/swing-society-v2/sitemap.xml
