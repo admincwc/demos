@@ -50,6 +50,16 @@ header{background:#050706;position:relative;z-index:8;color:#fff}
 .head nav a:hover,.head nav a[aria-current]{color:var(--green)}
 .head nav a:after{content:"";position:absolute;bottom:8px;height:2px;left:0;right:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .22s}
 .head nav a:hover:after,.head nav a:focus-visible:after{transform:scaleX(1)}
+.head-tools{display:flex;align-items:center;gap:clamp(12px,1vw,18px)}
+.theme-switch:not([hidden]){display:flex}
+.theme-switch{position:relative;isolation:isolate;align-items:center;justify-content:space-between;width:70px;height:44px;flex:none;padding:0 10px;background:none;border:0;border-radius:24px;color:#c9d3ca}
+.theme-switch:before,.theme-switch:after{content:"";position:absolute;z-index:-1;border-radius:22px}
+.theme-switch:before{inset:4px 0;background:#181f1b;border:1px solid #59615c;transition:border-color .16s}
+.theme-switch:after{left:4px;top:8px;width:28px;height:28px;background:var(--green);transition:transform .19s ease-out}
+.theme-switch:hover:before{border-color:var(--green)}
+.theme-switch svg{width:16px;height:16px;transition:color .16s}
+.theme-switch[aria-checked=true]:after{transform:translateX(34px)}
+.theme-switch[aria-checked=false] .sun,.theme-switch[aria-checked=true] .moon{color:#09140b}
 .head .book{padding:12px 23px;min-height:45px;white-space:nowrap;font-size:15px}
 .menu,.mobile-book{display:none}
 .hero{overflow:hidden;position:relative;isolation:isolate;background:#031008;color:white;display:flex;align-items:center;justify-content:center;text-align:center;min-height:clamp(555px,44vw,725px);padding:54px 5vw 92px}
@@ -157,14 +167,24 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
 .product{display:flex;flex-direction:column;align-items:center;gap:15px}
 .product shopify-media{display:block;width:100%;max-width:380px}
 .product .btn{margin-top:auto}
+@media(min-height:600px){
+ /* Keep the switch in reach for direct comparisons further down the page. */
+ header{position:sticky;top:0}
+ html{scroll-padding-top:clamp(122px,9.7vw,150px)}
+}
+@media(min-width:1181px) and (max-width:1370px){
+ .head{padding-inline:2.6%;gap:15px}
+ .head nav{gap:clamp(14px,1.28vw,18px)}
+ .head .book{padding-inline:17px}
+}
 @media (max-width:1180px){
  .head{padding-inline:4%;gap:20px}
  .head .brand-logo{width:205px}
  .head nav{display:none;position:absolute;top:100%;left:0;right:0;background:#050706;padding:7px 5% 25px;box-shadow:0 16px 24px #0003;border-top:1px solid #ffffff26}
- .head nav.open{display:grid;gap:0}
+ .head nav.open{display:grid;gap:0;max-height:calc(100vh - 108px);max-height:calc(100dvh - 108px);overflow-y:auto}
  .head nav a{font-size:17px;border-bottom:1px solid #ffffff1c;padding:12px 0}
  .head nav a:after{display:none}
- .head .book{margin-left:auto}
+ .head-tools{margin-left:auto}
  .menu{background:transparent;padding:8px 4px;width:40px;height:44px;border:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
  .menu span{height:2px;width:26px;background:white;transition:transform .2s,opacity .2s}
  .menu[aria-expanded="true"] span:first-child{transform:translateY(8px) rotate(45deg)}
@@ -192,6 +212,8 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
 }
 @media(max-width:740px){
  .head{gap:12px;padding-block:13px}
+ .head-tools{gap:10px}
+ html{scroll-padding-top:98px}
  .head .brand-logo{width:148px}
  .tech img{width:102px}
  .tech{gap:5px;padding-left:11px}
@@ -238,8 +260,10 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  .where svg{width:15px}
  .feature p,.page-title p{max-width:480px}
 }
-@media(max-width:510px){
- .head{gap:8px;padding-inline:4%}
+@media(max-width:590px){
+ .head{gap:7px;padding-inline:3.2%}
+ .head-tools{gap:7px}
+ html{scroll-padding-top:94px}
  .head .brand-logo{width:clamp(107px,30vw,145px)}
  .head .book{padding:10px 11px;font-size:13px;min-height:40px}
  .menu{width:33px;padding-inline:3px}
@@ -247,6 +271,8 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  .tech{padding-left:9px;gap:4px}
  .tech span{font-size:7px}
  .lockup{gap:9px}
+}
+@media(max-width:510px){
  .hero{min-height:520px;padding-inline:4%;padding-bottom:91px}
  .hero>.cover{width:235%;left:-55%;object-position:40% center}
  .hero:before{background:linear-gradient(180deg,#02090591,#020905a6 30%,#010804e3 46%,#000d0759 72%,#000805f5),radial-gradient(ellipse at center,#00080455,#00080424)}
@@ -264,15 +290,47 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  h2{font-size:clamp(30px,8vw,37px)}
  .faq summary{font-size:17px}
 }
+@media(max-width:530px){
+ .head .book span{display:none}
+ .head .book{padding-inline:12px}
+ .head .brand-logo{width:clamp(102px,27vw,126px)}
+ .tech img{width:clamp(68px,17vw,83px)}
+ .tech{padding-left:7px}
+ .lockup{gap:7px}
+}
+@media(max-width:414px){
+ .head{gap:5px;padding-inline:2.8%}
+ .head-tools{gap:5px}
+ .head .book{padding-inline:9px}
+ .theme-switch{width:60px;padding:0 8px}
+ .theme-switch:before{inset:6px 0}
+ .theme-switch:after{width:24px;height:24px;top:10px}
+ .theme-switch[aria-checked=true]:after{transform:translateX(28px)}
+}
 @media(max-width:374px){
  .head .book{display:none}
  .head .mobile-book{display:block;color:var(--green)}
- .menu{margin-left:auto}
- .head .brand-logo{width:132px}
- .tech img{width:90px}
+ .head .brand-logo{width:clamp(102px,32vw,120px)}
+ .tech img{width:clamp(68px,21vw,78px)}
  .where{flex-direction:column;gap:5px}
  .where>span{display:none}
  .hero{padding-bottom:106px}
  .hero .btn{min-width:123px;padding-inline:12px}
 }
+/* Apply the alternate palette only to the sections that start out white. */
+:root[data-theme=dark] body{background:#101412}
+:root[data-theme=dark] main>section:not(.hero,.turf,.practice){
+ --ink:#f6f8f6;--muted:#c8d0ca;--leaf:#6dd779;--line:#35423b;
+ color:var(--ink)
+}
+:root[data-theme=dark] :is(.status:not(.sent),.note,figcaption,.comparison .plan-head,.price small){color:#b2c1b6}
+:root[data-theme=dark] .btn.dark{background:var(--green);color:#071309}
+:root[data-theme=dark] .btn.dark:hover{background:#72d77e}
+:root[data-theme=dark] .btn.light{background:transparent;color:var(--ink);border-color:#8a9a8e}
+:root[data-theme=dark] .btn.light:hover{background:#24342a;border-color:var(--green)}
+:root[data-theme=dark] form :is(input,textarea,select){color-scheme:dark;background-color:#19201c;border-color:#69796e;color:var(--ink)}
+:root[data-theme=dark] form :is(input,textarea)::placeholder{color:#aebbb2;opacity:1}
+:root[data-theme=dark] form select{background-image:linear-gradient(45deg,transparent 50%,var(--leaf) 50%),linear-gradient(135deg,var(--leaf) 50%,transparent 50%)}
+:root[data-theme=dark] form :is(input,textarea,select):focus{outline-color:var(--leaf);border-color:var(--leaf)}
+:root[data-theme=dark] #shop-preview>img{filter:invert(1)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
