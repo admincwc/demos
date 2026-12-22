@@ -126,7 +126,13 @@ footer{background:#050706;color:white}
 .foot-base{display:flex;gap:24px;justify-content:space-between;align-items:center;padding-block:24px;border-top:1px solid #fff3}
 .foot-base small{font-size:14px;color:#b6beb6}
 .foot-base nav{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;font-weight:500}
-.panorama{width:100%;aspect-ratio:3/1;object-fit:cover}
+.bay-action{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 51%}
+.shot .coaching-shot{object-position:50% 88%}
+.practice .trackman-kit{object-position:50% 59%}
+.event-space{display:grid;grid-template-columns:42% minmax(0,1fr);gap:6%;align-items:center;max-width:1080px;margin-inline:auto}
+.event-space>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 48%}
+.event-space .rows article{display:block;padding-block:clamp(20px,1.8vw,28px)}
+.event-space h3{margin-bottom:10px}
 .prose{padding-top:clamp(35px,4vw,60px)}
 .practice{background:#060b07;color:white}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%;align-items:center}
@@ -204,6 +210,9 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  .foot-base{flex-direction:column-reverse;text-align:center;gap:15px}
  .foot-base nav{justify-content:center}
  .duo{grid-template-columns:1fr;gap:30px}
+ .practice .duo{padding-bottom:var(--gap)}
+ .event-space{gap:clamp(24px,4vw,38px)}
+ .event-space>img{align-self:stretch;height:100%}
  .duo>div{max-width:690px;margin-inline:auto}
  .picture{width:100%}
  .bio .picture img,.picture img{aspect-ratio:1.7}
@@ -244,7 +253,9 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  .comparison .price small{display:inline;font-size:15px}
  .comparison .ahead{display:inline}
  .plans .actions{margin-top:12px}
- .panorama{aspect-ratio:1.8}
+ .bay-action{aspect-ratio:4/3}
+ .event-space{grid-template-columns:1fr;gap:28px}
+ .event-space>img{height:auto;max-width:480px;aspect-ratio:4/3;object-position:center 46%;margin-inline:auto}
  .exteriors{flex-direction:column;align-items:center}
  figure{width:100%}
  .fields{grid-template-columns:1fr;gap:14px}
