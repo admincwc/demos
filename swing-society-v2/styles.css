@@ -140,6 +140,9 @@ footer{background:#050706;color:white}
 .rows h3{font-size:clamp(22px,2vw,28px)}
 .rows p,.comparison p{margin:0}
 .note{font-size:16px;margin-top:25px}
+.coaching{padding-bottom:var(--gap)}
+.coaching .grid{gap:clamp(14px,1.55vw,24px)}
+.coaching img{width:100%;height:auto}
 .faq h2{margin-bottom:32px}
 details{border-top:1px solid var(--line);padding-block:21px}
 details:last-child{border-bottom:1px solid var(--line)}
