@@ -348,17 +348,15 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
 :root[data-theme=dark] form :is(input,textarea,select):focus{outline-color:var(--leaf);border-color:var(--leaf)}
 :root[data-theme=dark] #shop-preview>img{filter:invert(1)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-/* Keep the storefront centred behind the homepage wordmark. */
-.hero.home>.cover{inset:25% auto auto 50%;width:max(163%,1080px);height:auto;min-height:132%;transform:translate(-50%,-43%);filter:none}
+/* Give the sign its own space above the homepage logo. */
+.hero.home{padding-top:clamp(106px,8.5vw,148px)}
+.hero.home>.cover{
+ inset:9.5% auto auto 50%;width:max(130%,1190px);height:auto;min-height:168%;
+ transform:translate(-45.5%,-45.6%);filter:saturate(.9)
+}
 .hero.home:before{
- background:linear-gradient(180deg,#01070499,#010805b5 25%,#01080438 45%,#010704ce),
- radial-gradient(ellipse 44% 24% at 50% 25%,#020906 28%,#010905da 48%,transparent),
- radial-gradient(ellipse at center,#010905b3 26%,#01080524 71%,#01080566)
+ background:linear-gradient(180deg,#010904b3,#01080561 30%,#02090565 60%,#010705cf),
+ radial-gradient(ellipse max(35%,330px) 21% at 50% 9%,#010a058c 22%,transparent),
+ radial-gradient(ellipse 50% 48% at 50% 55%,#000804a1,transparent)
 }
-@media(max-width:740px){
- .hero.home>.cover{width:1140px;min-height:145%;top:18%}
- .hero.home:before{
-  background:linear-gradient(180deg,#01080485,#010804db 18%,#010804a8 48%,#0209056e 70%,#000504e3),
-  radial-gradient(ellipse 68% 23% at 50% 18%,#010605 24%,transparent)
- }
-}
+.hero.home :is(h1,p,.where){text-shadow:0 2px 7px #000a}
