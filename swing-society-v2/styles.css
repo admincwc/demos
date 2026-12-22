@@ -160,6 +160,11 @@ summary:after{content:"+";color:var(--leaf);font-size:26px;line-height:1}
 details[open] summary{color:var(--leaf)}
 details[open] summary:after{content:"−"}
 details p{padding-top:12px}
+#booking-steps{margin:12px 0 20px;padding-left:1.5em;color:var(--muted);overflow-wrap:anywhere}
+#booking-steps li+li{margin-top:9px}
+#booking-steps strong{white-space:nowrap}
+#booking-steps li::marker{font-weight:700;color:var(--leaf)}
+#booking-faq video{display:block;width:min(100%,640px);height:auto;aspect-ratio:16/9}
 .comparison{text-align:left}
 .comparison>div,.comparison>article{display:grid;grid-template-columns:1.05fr 1fr 2fr .65fr;gap:3%;align-items:center;border-bottom:1px solid var(--line);padding:26px 0}
 .comparison .plan-head{padding:14px 0;font-weight:600;color:#3a4d40;font-size:14px}
