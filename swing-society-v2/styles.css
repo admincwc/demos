@@ -97,6 +97,8 @@ header{background:#050706;position:relative;z-index:8;color:#fff}
 .page-title .actions{margin-top:23px}
 .page-title a{overflow-wrap:anywhere}
 .member-promo p{max-width:640px}
+.member-photo{width:min(100%,760px);aspect-ratio:9/4;overflow:hidden;margin:28px auto 0}
+.member-photo img{width:164%;max-width:none;height:100%;margin-left:-32%;object-fit:cover;object-position:50% 54%}
 .contact,.ruled{border-top:1px solid var(--line)}
 .contact .intro{margin-bottom:30px}
 .contact .intro p{font-size:18px}
@@ -294,6 +296,7 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  .hero h1 span{display:block}
  .hero h1{font-size:clamp(26px,6.8vw,32px)}
  .hero-logo{max-width:90%}
+ .member-photo{aspect-ratio:16/9}
  .hero .actions{gap:10px}
  .hero .btn{font-size:15px;padding-inline:16px;min-width:132px}
  .where{font-size:13px;gap:8px;bottom:22px;flex-wrap:wrap}
