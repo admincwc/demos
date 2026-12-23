@@ -8,7 +8,7 @@ if(f){
  e.preventDefault();
  const data=new FormData(f),status=f.querySelector('p'),btn=f.querySelector('button');
  if(f.action.startsWith('mailto:')){
- const body=['name','email','phone','town','service','details'].map(k=>k+' — '+data.get(k)).join('\n');
+ const body=['name','email','phone','town','service','details'].map(k=>(k==='town'?'Address/Town':k)+' — '+data.get(k)).join('\n');
  status.textContent='Send the draft in your email app. If it didn’t open, email Office@schvac.ca directly.';
  location.href=f.action+'?subject='+encodeURIComponent('South Coast HVAC | '+data.get('service'))+'&body='+encodeURIComponent(body);return}
  btn.disabled=true;status.textContent='Sending…';
