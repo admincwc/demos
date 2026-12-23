@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540">
-<rect width="720" height="540" fill="#daedf8"/>
-<path fill="#f0f2ee" d="M0 0H720V316L646 340 603 359 570 390 554 429 620 450 548 443 518 401 471 363 400 351 310 353 239 371 150 403 0 485Z"/>
-<g fill="none" stroke="#fff" stroke-width="6"><path d="M0 132L264 250 480 108 720 34M40 0L241 320 595 338 720 277M142 0L352 267 660 0M276 0L150 241 0 312M529 0L698 322M0 221L347 348M720 148L352 290"/></g>
-<g stroke="#007abf" stroke-width="2.5" fill="#00aaff" fill-opacity=".17" stroke-linejoin="round">
-<path d="M304 113L458 42 531 157 509 200 470 230 419 267Z"/>
-<path d="M419 267L470 230 509 200 583 214 665 332 603 359 570 390 554 429 620 450 548 443 518 401 471 363Z"/>
-<path d="M419 267L471 363 400 351 310 353 239 371 150 403 66 449 39 384 173 308 211 265 301 276Z"/></g>
-<g font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#064d79" text-anchor="middle"><text x="416" y="125">OXFORD</text><text x="560" y="304">NORFOLK</text><text x="214" y="336">ELGIN</text><text x="338" y="455" font-weight="normal" font-style="italic">Lake Erie</text></g>
-<g fill="#ed142a" stroke="white" stroke-width="3"><circle cx="451" cy="145" r="8"/><circle cx="419" cy="267" r="8"/><circle cx="600" cy="324" r="8"/><circle cx="321" cy="316" r="8"/></g>
-<g font-family="Arial,sans-serif" font-size="18" fill="#13263c"><text x="407" y="174">Woodstock</text><text x="365" y="294">Tillsonburg</text><text x="531" y="337">Simcoe</text><text x="285" y="343">Aylmer</text><text x="25" y="513">Approximate service area • Southwestern Ontario</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" font-family="Arial,sans-serif" text-anchor="middle">
+<title>Approximate South Coast HVAC service area centred on Tillsonburg</title>
+<rect width="720" height="540" fill="#f1f3ef"/>
+<path fill="#c6e6f7" d="M0 480L99 397 140 373 182 368 218 356 288 348 316 352 366 382 418 428 467 442 531 437 570 421 488 426 458 412 471 378 524 339 603 306 645 291 720 284V540H0Z"/>
+<g fill="none" stroke="white" stroke-width="5"><path d="M0 188L228 132 414 74 720 43M0 346L238 298 360 250 563 260 720 201M91 0L238 298 263 350M293 0L360 250 414 420M451 0L414 74 360 250 311 350M0 258L238 298 418 314 563 260 597 101M565 0L563 260 618 299M718 124L414 74 195 303 123 380M50 444L228 132 720 235M82 0L105 193 344 363"/></g>
+<ellipse cx="360" cy="250" rx="312" ry="181" transform="rotate(-18 360 250)" stroke="#007ac8" stroke-width="4" fill="#009eff" fill-opacity=".18"/>
+<g font-size="22" letter-spacing="2" font-weight="bold" fill="#065889"><text x="316" y="167">OXFORD</text><text x="515" y="226">NORFOLK</text><text x="167" y="271">ELGIN</text></g>
+<g fill="#13263c" stroke="white" stroke-width="3"><circle cx="414" cy="74" r="8"/><circle cx="563" cy="260" r="8"/><circle cx="238" cy="298" r="8"/></g>
+<g font-size="20" fill="#13263c"><text x="414" y="108">Woodstock</text><text x="556" y="292">Simcoe</text><text x="230" y="330">Aylmer</text></g>
+<circle cx="360" cy="250" r="24" fill="#ed142a" opacity=".16"/><circle cx="360" cy="250" r="14" fill="#ed142a" stroke="white" stroke-width="4"/>
+<text x="360" y="295" font-weight="bold" font-size="27" fill="#091c35">Tillsonburg</text>
+<text x="405" y="474" font-style="italic" font-size="23" fill="#246991">Lake Erie</text>
+<text x="360" y="513" fill="#244967" font-size="19">Approximate service area • Southwestern Ontario</text></svg>
