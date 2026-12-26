@@ -369,3 +369,4 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  radial-gradient(ellipse 50% 48% at 50% 55%,#000804a1,transparent)
 }
 .hero.home :is(h1,p,.where){text-shadow:0 2px 7px #000a}
+@media(min-width:741px){.hero.home p{max-width:33em}}
