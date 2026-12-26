@@ -172,6 +172,7 @@ details p{padding-top:12px}
 .price small{display:block;font:500 14px/1.5 "Helvetica Neue",Arial,sans-serif;color:#424943;letter-spacing:0}
 .ahead{display:none}
 .plans .actions{margin-top:38px}
+.plans>.bay-action{max-width:960px;margin:32px auto 0}
 .location{padding-bottom:0}
 .location .map{margin-top:32px;height:clamp(370px,42vw,555px)}
 .exteriors{display:flex;gap:24px;justify-content:center;margin-top:44px}
