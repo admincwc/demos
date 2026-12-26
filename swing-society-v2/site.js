@@ -63,7 +63,9 @@
     document.addEventListener('focusin',e => {
       if (!e.target.closest('header')) toggle(false);
     });
-    window.addEventListener('resize', () => { if(innerWidth>1180) toggle(false); });
+    window.addEventListener('resize', () => {
+      if (nav.classList.contains('open') && !menu.offsetWidth) toggle(false);
+    });
     for (const image of document.querySelectorAll('[data-fallback],[data-hide-on-error]')) {
       const fallback = () => {
         if (image.dataset.fallback) {

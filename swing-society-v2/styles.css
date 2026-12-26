@@ -189,12 +189,12 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  header{position:sticky;top:0}
  html{scroll-padding-top:clamp(122px,9.7vw,150px)}
 }
-@media(min-width:1181px) and (max-width:1370px){
+@media(min-width:1280px) and (max-width:1599px){
  .head{padding-inline:2.6%;gap:15px}
  .head nav{gap:clamp(14px,1.28vw,18px)}
  .head .book{padding-inline:17px}
 }
-@media (max-width:1180px){
+@media (max-width:1279.98px){
  .head{padding-inline:4%;gap:20px}
  .head .brand-logo{width:205px}
  .head nav{display:none;position:absolute;top:100%;left:0;right:0;background:#050706;padding:7px 5% 25px;box-shadow:0 16px 24px #0003;border-top:1px solid #ffffff26}
@@ -207,6 +207,8 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  .menu[aria-expanded="true"] span:first-child{transform:translateY(8px) rotate(45deg)}
  .menu[aria-expanded="true"] span:nth-child(2){opacity:0}
  .menu[aria-expanded="true"] span:last-child{transform:translateY(-8px) rotate(-45deg)}
+}
+@media (max-width:1180px){
  .foot-main{gap:3%}
  .grid{gap:23px}
  .tile h3{font-size:22px}
