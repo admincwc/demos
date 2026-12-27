@@ -15,3 +15,16 @@ body{font:16px/1.6 Arial,Helvetica,sans-serif;color:var(--ink)}
 @media(max-width:650px){.head-inner{min-height:72px}.brand-logo{width:130px}.hero{padding:24px 0}.hero-copy h1{font-size:clamp(32px,8.6vw,42px);letter-spacing:-.8px}.hero-copy p.lede{font-size:16px}.section{padding:28px 0}.section h2{font-size:26px}.member-map{height:320px}.map-toolbar{padding:10px;gap:8px}.map-toolbar h3{font-size:15px}.map-toolbar .btn{font-size:12px;padding:5px 8px}.map-caption a{margin-left:0}.toolbar-actions{gap:6px}.hero-gallery{height:190px}.cat{min-height:98px}.preview{font-size:12px}}
 /* Use Leaflet's wrapper transform for positioning; rotate only the actual pin. */
 .rd-marker-wrapper{display:flex;align-items:center;justify-content:center;background:transparent;border:0}.rd-map-marker{width:29px;height:29px}.rd-map-marker.single{display:grid;transform:rotate(-45deg)!important}.rd-map-marker.multi{width:32px;height:32px}
+
+/* V4: an uncomplicated, full-bleed project photo, with a high contrast overlay. */
+.hero.hero-photo{position:relative;isolation:isolate;background:#183554;color:#fff;padding:clamp(70px,9vw,125px) 0 36px;border:0;overflow:hidden}
+.hero.hero-photo .hero-background{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.hero.hero-photo::before{display:block;content:"";position:absolute;inset:0;z-index:-1;width:auto;height:auto;background:linear-gradient(180deg,rgba(13,26,42,.60),rgba(13,26,42,.72));opacity:1;transform:none;border:0;box-shadow:none}
+.hero-photo .hero-copy{margin:0 auto 34px;text-align:center;max-width:920px}
+.hero-photo .hero-copy h1{color:#fff;font-size:clamp(40px,5.4vw,74px);line-height:1.06;letter-spacing:-1.9px;font-weight:800;margin:0 auto 18px;text-wrap:balance}
+.hero-photo .hero-copy p.lede{color:#fff;max-width:710px;margin:0 auto;font-size:clamp(17px,2vw,20px);line-height:1.6}
+.hero-photo .searchbox{background:#fff;color:var(--ink);box-shadow:0 10px 35px #0004;border:0;max-width:1090px;margin:auto;padding:12px}
+.hero-photo .hero-note{color:#fff;margin:24px auto 0}.hero-photo .hero-note .icon{color:#fff}
+.hero-credit{font-size:12px;color:#f1f5f9;text-align:center;margin:28px 0 0}.hero-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.listing-description{overflow-wrap:anywhere}.listing-description p{margin:0 0 1em}.listing-description li{margin:.3em 0}.listing-description a{color:#2b6cb0;text-decoration:underline;text-underline-offset:2px}.listing-description h2,.listing-description h3,.listing-description h4{margin:1.2em 0 .6em}.listing-description blockquote{border-left:3px solid #cbd5e0;margin-left:0;padding-left:1em}
+@media(max-width:650px){.hero.hero-photo{padding:45px 0 24px}.hero.hero-photo .hero-background{object-position:53% center}.hero-photo .hero-copy{margin-bottom:23px}.hero-photo .hero-copy h1{font-size:clamp(35px,9.2vw,46px);letter-spacing:-1.1px}.hero-photo .hero-copy p.lede{font-size:16px}.hero-photo .searchbox{padding:9px}.hero-photo .hero-note{margin-top:18px;gap:11px}.hero-credit{margin:19px 0 0}}
