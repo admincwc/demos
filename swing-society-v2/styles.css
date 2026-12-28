@@ -89,7 +89,19 @@ header{background:#050706;position:relative;z-index:8;color:#fff}
 .reviews h2{margin-bottom:30px}
 .textlink{display:inline-block;margin-top:14px;font-weight:600;font-size:15px}
 .reviews:has(+.video-guides){padding-bottom:clamp(36px,3.5vw,54px)}
-.video-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,48px);max-width:790px;padding-bottom:clamp(40px,4vw,64px)}
+.video-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(26px,4vw,48px);max-width:790px;padding-bottom:clamp(40px,4vw,64px)}
+#your-time-in-the-bay .intro p{max-width:790px;text-wrap:balance}
+.shot.tour-play,.shot.tour-play img{height:auto}
+.shot.tour-play img{object-position:center 55%}
+.shot.tour-play svg{top:67%;width:clamp(48px,5vw,64px)}
+.shot.tour-play:hover img{transform:scale(1.035)}
+.facility-dialog{background:#050706;color:white;padding:0;border:none;margin:auto;max-height:none;max-width:none;width:min(92vw,calc(56.25vh - 45px),480px);width:min(92vw,calc(56.25dvh - 45px),480px)}
+.facility-dialog::backdrop{background:#010604df}
+html:has(.facility-dialog[open]){overflow:hidden}
+.facility-dialog button{display:flex;align-items:center;gap:7px;margin-left:auto;background:transparent;border:0;padding:0 14px;min-height:44px;font-size:15px;font-weight:700;outline-offset:-3px}
+.facility-dialog button:hover{color:var(--green)}
+.facility-dialog iframe{width:100%;height:auto;aspect-ratio:9/16;border:none}
+.video-guides>.btn{grid-column:1/-1;justify-self:center;min-width:160px}
 .tour{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
 .tour h2{font-size:clamp(28px,3.7vw,37px)}
 .tour h2 span{display:block}
@@ -107,7 +119,8 @@ header{background:#050706;position:relative;z-index:8;color:#fff}
  .tour-copy p{font-size:16px}
 }
 @media(max-width:679px){
- .video-guides{grid-template-columns:1fr;row-gap:38px}
+ .video-guides{grid-template-columns:1fr}
+ .tour-booking{margin-top:10px}
  .tour h2{font-size:clamp(28px,8vw,34px)}
  .tour-copy p{font-size:17px}
  .tour-player{width:min(100%,310px);width:min(100%,clamp(250px,39svh,310px))}

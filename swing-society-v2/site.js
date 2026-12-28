@@ -83,14 +83,44 @@
       else image.addEventListener('error',fallback,{once:true});
     }
     let activeTour;
+    function stopTour() {
+      if (!activeTour) return;
+      activeTour.player.replaceWith(activeTour.button);
+      activeTour = null;
+    }
     for (const tour of document.querySelectorAll('.tour-player')) {
       const button = tour.querySelector('.tour-play');
-      const player = tour.querySelector('template').content.querySelector('iframe');
+      const template = tour.querySelector('template');
       button.addEventListener('click', () => {
-        if (activeTour) activeTour.player.replaceWith(activeTour.button);
+        stopTour();
+        const player = template.content.firstElementChild.cloneNode(true);
         button.replaceWith(player);
         activeTour = {button, player};
         player.focus({preventScroll:true});
+      });
+    }
+    // Reuse the walkthrough in the bay gallery without loading an extra player on page load.
+    const dialog = document.getElementById('facility-tour');
+    if (dialog) {
+      const trigger = document.querySelector('[aria-controls="facility-tour"]');
+      const tour = document.querySelector('#video-tour .tour-player');
+      trigger.addEventListener('click', () => {
+        stopTour();
+        if (!dialog.showModal) {
+          tour.scrollIntoView({block:'center'});
+          tour.querySelector('button').click();
+          return;
+        }
+        dialog.showModal();
+        dialog.append(tour.querySelector('template').content.cloneNode(true));
+      });
+      dialog.querySelector('button').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', e => {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        dialog.querySelector('iframe')?.remove();
+        trigger.focus({preventScroll:true});
       });
     }
     const form = document.querySelector('form[data-enquiry]');
