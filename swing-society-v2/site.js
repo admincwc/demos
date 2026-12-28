@@ -82,11 +82,14 @@
       if (image.complete && !image.naturalWidth) fallback();
       else image.addEventListener('error',fallback,{once:true});
     }
-    const tour = document.querySelector('.tour-player');
-    if (tour) {
-      tour.querySelector('.tour-play').addEventListener('click', () => {
-        const player = tour.querySelector('template').content.querySelector('iframe');
-        tour.replaceChildren(player);
+    let activeTour;
+    for (const tour of document.querySelectorAll('.tour-player')) {
+      const button = tour.querySelector('.tour-play');
+      const player = tour.querySelector('template').content.querySelector('iframe');
+      button.addEventListener('click', () => {
+        if (activeTour) activeTour.player.replaceWith(activeTour.button);
+        button.replaceWith(player);
+        activeTour = {button, player};
         player.focus({preventScroll:true});
       });
     }
