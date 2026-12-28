@@ -82,6 +82,14 @@
       if (image.complete && !image.naturalWidth) fallback();
       else image.addEventListener('error',fallback,{once:true});
     }
+    const tour = document.querySelector('.tour-player');
+    if (tour) {
+      tour.querySelector('.tour-play').addEventListener('click', () => {
+        const player = tour.querySelector('template').content.querySelector('iframe');
+        tour.replaceChildren(player);
+        player.focus({preventScroll:true});
+      });
+    }
     const form = document.querySelector('form[data-enquiry]');
     if (form) {
       const date = form.elements.namedItem('date');
