@@ -88,20 +88,29 @@ header{background:#050706;position:relative;z-index:8;color:#fff}
 .reviews{text-align:center;padding-bottom:var(--gap)}
 .reviews h2{margin-bottom:30px}
 .textlink{display:inline-block;margin-top:14px;font-weight:600;font-size:15px}
-.tour{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;max-width:1020px;padding-bottom:var(--gap);text-align:center}
+.reviews:has(+.video-guides){padding-bottom:clamp(36px,3.5vw,54px)}
+.video-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,48px);max-width:790px;padding-bottom:clamp(40px,4vw,64px)}
+.tour{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.tour h2{font-size:clamp(28px,3.7vw,37px)}
 .tour h2 span{display:block}
-.tour-copy p{max-width:23em;margin:18px auto 0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;text-wrap:balance}
-.tour-player{justify-self:center;width:min(86%,330px);width:min(86%,clamp(260px,36svh,360px));aspect-ratio:9/16;background:#050706}
+.tour-copy p{max-width:23em;margin:12px auto 0;font-size:clamp(16px,1.25vw,18px);line-height:1.5;text-wrap:balance}
+.tour-player{margin-top:auto;width:min(100%,340px);width:min(100%,clamp(260px,37svh,340px));aspect-ratio:9/16;background:#050706}
 .tour-play,.tour-player iframe,.tour-play img{display:block;width:100%;height:100%;padding:0;border:0}
 .tour-play{position:relative;background:#050706;color:var(--green)}
 .tour-play img{object-fit:cover}
 .tour-booking .tour-play img{object-position:12% center}
-@media(min-width:741px){.tour-booking .tour-player{order:-1}}
 .tour-play svg{position:absolute;top:62%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 8px #0009);transition:color .2s}
 .tour-play:is(:hover,:focus-visible){color:#72d77e}
-@media(max-width:740px){
- .tour{grid-template-columns:1fr;gap:28px}
- .tour-player{width:min(100%,320px);width:min(100%,320px,40svh);min-width:min(100%,250px)}
+@media(max-height:800px) and (min-width:680px){
+ .video-guides{max-width:700px;column-gap:32px}
+ .tour h2{font-size:clamp(28px,3.7vw,33px)}
+ .tour-copy p{font-size:16px}
+}
+@media(max-width:679px){
+ .video-guides{grid-template-columns:1fr;row-gap:38px}
+ .tour h2{font-size:clamp(28px,8vw,34px)}
+ .tour-copy p{font-size:17px}
+ .tour-player{width:min(100%,310px);width:min(100%,clamp(250px,39svh,310px))}
 }
 .turf{background:#030906 url("assets/turf.webp") center center/cover no-repeat;color:#fff}
 .turf p,.practice p{color:#f2f6f3}
