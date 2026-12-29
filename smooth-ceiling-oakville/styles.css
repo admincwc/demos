@@ -137,7 +137,7 @@ summary::-webkit-details-marker{display:none}
 .subhero .button{margin-top:1.1rem}
 .crumb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.55rem;font-size:.91rem;color:var(--soft)}
 .section{padding:clamp(2.6rem,5.7vw,5rem) 0;border-bottom:1px solid #302a1d}
-.section>.wrap>h2,.intro{text-align:center}
+.wrap>h2:has(+.intro,+.timing),.intro{text-align:center}
 .intro{max-width:740px;margin:1rem auto 0;color:var(--soft)}
 .section h2+ :is(.photos,.three,.rows,.steps,.faqs,.readable,.areas,.media,.example,.row,.calculator,.guide-links,blockquote){margin-top:2rem}
 .intro+ :is(.photos,.steps,.areas){margin-top:1.65rem}
@@ -160,7 +160,7 @@ figcaption span{display:block;font-size:.96rem;margin-top:.2rem}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:2.3rem}
 .three article,.areas a{border-top:2px solid var(--line);padding-top:1rem}
 .three h3,.row h3{margin-bottom:.55rem}
-.readable,.faqs,.row,.example,.calculator{max-width:850px;margin-inline:auto}
+.readable,.faqs,.row,.example,.calculator,.wrap>h2:has(+.faqs){max-width:850px;margin-inline:auto}
 .row{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:2.1rem;padding:1.25rem 0;border-bottom:1px solid #453b2a}
 .row:last-child{border:0}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 1.7rem}
@@ -258,13 +258,14 @@ dialog::backdrop{background:#000d}
 .reviews-strip:has(.es-embed-root,iframe,.eapps-google-reviews) .review-fallback{display:none}
 
 /* Nick's service and process content. */
-.section h2,.section h3,footer h2{text-align:center}
-.section .approved-copy,.stage-copy{max-width:790px}
+.section .approved-copy,.stage-copy,.wrap>h2:has(+.approved-copy){max-width:790px}
+.wrap>h2:has(+.approved-copy){margin-inline:auto}
 .approved-copy p,.stage-copy p,.stage-copy li,.approved-copy li{color:var(--soft)}
 .approved-copy ul,.stage-copy ul{padding-inline-start:1.35rem}
 .approved-copy ul+p,.stage-copy ul+p,.stage-copy h3{margin-top:1.25rem}
 .stage-copy h3{margin-bottom:.65rem}
-.stage-copy,.feature-pair{display:grid;align-items:start;gap:clamp(1rem,3vw,2.3rem);margin:2rem auto 0}
+.stage-copy,.feature-pair{display:grid;align-items:start;gap:clamp(1rem,3vw,2.3rem);margin:0 auto}
+.stage-copy h2,.feature-pair h2{margin-bottom:1rem}
 .stage-copy{grid-template-columns:clamp(80px,13vw,150px) minmax(0,1fr)}
 .stage-copy>img{border-radius:6px}
 .step-number{display:block;margin-bottom:.55rem;color:var(--soft);font:600 .95rem/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
@@ -274,7 +275,6 @@ dialog::backdrop{background:#000d}
 .neighbourhoods li{border-bottom:1px solid var(--line);padding-bottom:.35rem}
 .timing{display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem 4rem;margin:1.8rem auto 0}
 .timing div{text-align:center}.timing dd{margin:.2rem 0 0;font:1.8rem/1.2 Anton,sans-serif;color:var(--heading-gold)}
-.quote-form-heading h3{text-align:center}
 .warranty-note{margin:0 0 1.2rem;color:var(--soft);font-size:.9rem}
 .fields>*{min-width:0}.fields small{display:block;margin-top:.35rem;font-weight:400;color:var(--soft)}
 input[type=file]{font-size:.83rem;padding:.5rem}
