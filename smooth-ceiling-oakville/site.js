@@ -29,6 +29,17 @@ submit.disabled = false;
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
+  const photos = Array.from(form.querySelector('input[type=file]').files);
+  if (photos.length > 3 || photos.some(photo => photo.size > 2 * 1024 * 1024)) {
+    status.textContent = 'Choose up to 3 photographs, each 2 MB or smaller.';
+    status.focus();
+    return;
+  }
+  if (photos.some(photo => !['image/jpeg', 'image/png'].includes(photo.type))) {
+    status.textContent = 'Choose JPG or PNG photographs.';
+    status.focus();
+    return;
+  }
   if (form.dataset.delivery === 'preview' || location.protocol === 'file:') {
     status.textContent = 'Please call 416-834-5777 to arrange your free quote.';
     status.focus();
@@ -36,7 +47,7 @@ form.addEventListener('submit', async event => {
   }
   submit.disabled = true;
   status.textContent = 'Sending your quote request…';
-  const fields = new URLSearchParams(new FormData(form));
+  const fields = new FormData(form);
   fields.set('elapsed_ms', String(Math.max(0, Date.now() - openedAt)));
   fields.set('request_id', requestId);
   try {
@@ -79,19 +90,6 @@ if (typeof dialog.showModal === 'function') {
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   } });
-}
-const total = document.querySelector('#total');
-if (total) {
-  const length = document.querySelector('#length');
-  const width = document.querySelector('#width');
-  function updateArea() {
-    const area = length.valueAsNumber * width.valueAsNumber;
-    total.value = length.valueAsNumber > 0 && width.valueAsNumber > 0 && Number.isFinite(area)
-      ? area.toLocaleString('en-CA', { maximumFractionDigits: 1 }) + ' sq. ft.'
-      : 'Enter both dimensions.';
-  }
-  length.addEventListener('input', updateArea);
-  width.addEventListener('input', updateArea);
 }
 if (location.protocol === 'file:') {
   document.querySelectorAll('a[href]').forEach(anchor => {
