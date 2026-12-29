@@ -142,6 +142,7 @@ summary::-webkit-details-marker{display:none}
 .section h2+ :is(.photos,.three,.rows,.steps,.faqs,.readable,.areas,.media,.example,.row,.calculator,.guide-links,blockquote){margin-top:2rem}
 .intro+ :is(.photos,.steps,.areas){margin-top:1.65rem}
 .tint{background:#11100d}
+#painted-ceiling{text-align:center}
 .showcase{padding-top:2.6rem}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 figure{min-width:0}
