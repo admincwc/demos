@@ -444,3 +444,16 @@ shopify-list-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
  .hero.home:before{background:linear-gradient(#02050333,transparent 12%,transparent 42%,#01040225)}
 }
 @media(max-width:380px){.hero.home h1{font-size:6.75vw}}
+
+/* Confirmation after a successful enquiry. */
+.shot-receipt{max-width:740px;margin-inline:auto;text-align:center;outline:none}
+.shot-scene{width:100%;height:auto;aspect-ratio:80/31;overflow:hidden;border-radius:10px;background:#092e26}
+.shot-receipt h3{margin:clamp(19px,2.2vw,28px) auto 0;font-size:clamp(29px,3.3vw,43px)}
+.shot-receipt h3 span,.shot-actions button{color:var(--leaf)}
+.shot-receipt p{margin:10px auto 0;text-wrap:balance}
+.shot-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 24px;margin-top:9px}
+.shot-actions button{background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:650;font-size:16px;text-underline-offset:4px}
+.shot-actions button:hover,.shot-actions button:focus-visible{text-decoration:underline}
+@media(max-width:460px){.shot-actions{gap:0 16px}.shot-actions button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.shot-actions .shot-replay{display:none}}
+.shot-receipt small{display:block;margin-top:6px;font-size:14px;font-weight:600}
