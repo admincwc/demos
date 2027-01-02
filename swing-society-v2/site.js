@@ -4,6 +4,11 @@
   const key = 'swing-society-v2:theme';
   const root = document.documentElement;
   const url = new URL(location.href);
+  // Normalize direct index-file visits on hosts without server redirects.
+  if (/^https?:$/.test(url.protocol) && /\/index[.]html$/i.test(url.pathname)) {
+    url.pathname = url.pathname.replace(/index[.]html$/i, '');
+    try { history.replaceState(history.state, '', url.href); } catch (_) {}
+  }
   const requested = url.searchParams.get('theme');
   let theme = 'light';
   try {
@@ -149,7 +154,7 @@
         status.classList.add('sent');
       });
     }
-    // Activate with the verified public myshopify.com domain in shop.html.
+    // Activate with the verified public myshopify.com domain on the shop page.
     const shop = document.querySelector('[data-shopify-domain]');
     if (!shop) return;
     const domain = shop.dataset.shopifyDomain.trim();
